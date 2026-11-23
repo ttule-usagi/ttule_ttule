@@ -38,9 +38,9 @@ export default function PlanHeader({ planId, hasSession }: PlanHeaderProps) {
   const AUTHORIZED_ROLES: Role[] = ['master', 'editor'];
 
   return (
-    <div className='absolute top-0 right-0 flex gap-4 items-end p-5 z-10  '>
+    <div className='absolute top-0 right-0 flex gap-4 items-end md:p-5 z-10 w-full md:w-auto'>
       {/* 홈/레이아웃 모드 전환 버튼 */}
-      <div className='flex gap-3 items-center shrink-0'>
+      <div className='hidden md:flex gap-3 items-center shrink-0'>
         <Link href='/lobby'>
           <div className='flex items-center justify-center size-12 rounded-lg bg-brand-blue-400 hover:bg-brand-blue-700 shadow-lg p-2'>
             <Icon
@@ -50,17 +50,22 @@ export default function PlanHeader({ planId, hasSession }: PlanHeaderProps) {
             />
           </div>
         </Link>
-        <PlanViewToggle planId={planId} />
+        <PlanViewToggle
+          planId={planId}
+          mode={'pc'}
+        />
       </div>
 
       {/* 계획 정보 카드 */}
-      <div className='bg-white rounded-lg shadow-lg px-4 py-2 flex items-center justify-between flex-1 max-w-115 min-w-95.5 w-[39vw] '>
-        <div className='flex items-center gap-2'>
+      <div className='bg-white md:rounded-lg md:shadow-lg px-4 py-2 flex items-center justify-between flex-1 w-full md:max-w-115 md:min-w-95.5 md:w-[39vw] '>
+        <div className='flex flex-col md:flex-row md:items-center md:gap-2'>
           {/* 계획 제목 */}
-          <p className='text-typo-sub-title text-brand-blue-600 truncate max-w-50'>{plan.title}</p>
+          <p className='text-typo-base-bold md:text-typo-sub-title text-brand-blue-600 truncate max-w-50'>
+            {plan.title}
+          </p>
 
           {/* 멤버 프로필 이미지 */}
-          <div className='flex items-center'>
+          <div className='hidden md:flex items-center'>
             {members.slice(0, 3).map((member, index) => (
               <div
                 key={member.userId}
@@ -85,7 +90,7 @@ export default function PlanHeader({ planId, hasSession }: PlanHeaderProps) {
           </div>
 
           {/* 날짜 */}
-          <p className='text-typo-base text-brand-blue-600 whitespace-nowrap'>{dateRange}</p>
+          <p className='text-typo-caption md:text-typo-base text-brand-blue-600 whitespace-nowrap'>{dateRange}</p>
         </div>
 
         {/* 체크/설정 버튼 */}
@@ -97,6 +102,10 @@ export default function PlanHeader({ planId, hasSession }: PlanHeaderProps) {
               className='text-brand-blue-600'
             />
           </button> */}
+          <PlanViewToggle
+            planId={planId}
+            mode={'mobile'}
+          />
           {hasSession && (
             <LobbyPlanActionMenu
               id={planId}

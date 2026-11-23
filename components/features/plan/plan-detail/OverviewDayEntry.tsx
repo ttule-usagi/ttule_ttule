@@ -39,7 +39,7 @@ export function OverviewDayEntry({
   return (
     <div
       ref={ref}
-      className='w-102 shrink-0'
+      className='snap-start w-[calc(100vw-3rem)] md:w-102 shrink-0'
     >
       <PlanDayPanel
         variant='stacked'

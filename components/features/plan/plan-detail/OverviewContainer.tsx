@@ -226,7 +226,7 @@ export default function OverviewContainer({ planId, hasSession }: { planId: stri
           className={
             isSingleSchedule
               ? `flex flex-row ml-23 justify-start lg:justify-center lg:ml-0 pt-23 pb-6 h-screen overflow-x-auto ${isPlaceListOpen ? 'ml-98 xl:ml-114' : ''}`
-              : `flex flex-row pt-23 pb-6 h-screen overflow-x-auto ml-23 ${isPlaceListOpen ? 'ml-98 xl:ml-114' : ''}`
+              : `flex flex-row pt-14 md:pt-23 pb-1  md:pb-6 pr-4 h-screen overflow-x-auto snap-x snap-mandatory md:snap-none gap-3 md:ml-23 ${isPlaceListOpen ? 'ml-98 xl:ml-114' : ''}`
           }
         >
           {schedules.map((schedule, index) => (
@@ -242,13 +242,18 @@ export default function OverviewContainer({ planId, hasSession }: { planId: stri
               onOpenPlaceDetail={(item) => handleClickPlaceItem(item.placeId)}
             />
           ))}
-          <div className='mr-5 self-center'>
+          <div className=' mr-5 self-center shrink-0 snap-end scroll-mr-3'>
             <Icon
               name='AddPlanDate'
               size={56}
               className='cursor-pointer text-neon-green hover:text-neon-hover'
             />
           </div>
+          {/* 스크롤 끝 여백용 스페이서 */}
+          <div
+            className='shrink-0 w-4'
+            aria-hidden
+          />
         </div>
         {hasSession && <PlanPlaceListContainer planId={planId} />}
 
