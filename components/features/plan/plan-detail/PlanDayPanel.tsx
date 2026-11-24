@@ -17,6 +17,8 @@ import { PlaceItems } from './panelitem/PlaceItems';
 import PlaceItemsEditView from './panelitem/PlaceItemsEditView';
 import { EditModeItemDraft } from './panelItemDetail/EditModeItem';
 
+export type PlanDayPanelVariant = 'floating' | 'stacked' | 'vertical';
+
 interface PlanDayPanelProps {
   plan: Pick<PlanInfo, 'title' | 'departureDate' | 'arrivalDate'>;
   planId: string;
@@ -24,7 +26,7 @@ interface PlanDayPanelProps {
   schedules: PlanSchedule[];
   items: PlanItem[];
   isFetching: boolean;
-  variant?: 'floating' | 'stacked';
+  variant?: PlanDayPanelVariant;
   totalDays?: number;
   currentIndex?: number;
   onPrev?: () => void;
@@ -52,8 +54,6 @@ export default function PlanDayPanel({
 
   const { data: myRole } = useGetPlanMyRole(planId);
   const { setNodeRef } = useDroppable({ id: schedule.id, data: { scheduleId: schedule.id } });
-
-  const isStacked = variant === 'stacked';
 
   const [isEditingAll, setIsEditingAll] = useState(false);
   const [drafts, setDrafts] = useState<Record<string, EditModeItemDraft>>({});
@@ -132,10 +132,13 @@ export default function PlanDayPanel({
     }
   };
 
+  const isVertical = variant === 'vertical';
+  const isStacked = variant === 'stacked' || isVertical;
+
   return (
     <div
       ref={setNodeRef}
-      className='relative h-full w-full max-w-118'
+      className={`relative w-full max-w-118 ${isVertical ? '' : 'h-full'}`}
     >
       {/* 이전 화살표 */}
       {!isStacked && currentIndex > 0 && !isEditingAll && (
@@ -172,7 +175,9 @@ export default function PlanDayPanel({
       {/* 안쪽 파란 패널 — 이 블록 안에서 모든 레이아웃 흐름을 제어합니다 */}
 
       <div
-        className={`absolute top-0 bottom-0 bg-line-pattern-blue rounded-lg shadow-xl flex flex-col overflow-hidden ${!isStacked ? 'left-8 right-8' : 'md:min-w-97'}`}
+        className={`bg-line-pattern-blue rounded-lg shadow-xl flex flex-col overflow-hidden ${
+          isVertical ? 'relative' : `absolute top-0 bottom-0 ${!isStacked ? 'left-8 right-8' : 'md:min-w-97'}`
+        }`}
       >
         {/* 우표장식 (배경 느낌으로 absolute 띄움) */}
         <div className='absolute -top-[11px] right-7 pointer-events-none z-0'>

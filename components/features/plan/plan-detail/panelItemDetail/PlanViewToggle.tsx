@@ -31,7 +31,7 @@ export default function PlanViewToggle({ planId, mode }: PlanViewToggleProps) {
   const { button, iconSize } = MODE_STYLES[mode];
 
   return (
-    <div className='flex gap-2'>
+    <div className='hidden md:flex gap-2'>
       <Link href={isOverview ? pathname : `/plan/${planId}?view=overview`}>
         <div className={`flex items-center justify-center ${button}`}>
           <Icon

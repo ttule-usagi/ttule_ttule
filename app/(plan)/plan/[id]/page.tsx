@@ -4,13 +4,21 @@ import ForbiddenRedirect from '@/components/features/invite/ForbiddenRedirect';
 import InviteEditorHandler from '@/components/features/invite/InviteEditorHandler';
 import OverviewContainer from '@/components/features/plan/plan-detail/OverviewContainer';
 import PlanDetailContainer from '@/components/features/plan/plan-detail/PlanDetailContainer';
+import VerticalContainer from '@/components/features/plan/plan-detail/VerticalContainer';
 import { planDetailQueryOptions } from '@/hooks/plan/useGetPlanDetail';
 import { getPlanDetail } from '@/lib/actions/api/plan';
 import { auth } from '@/lib/utils/auth';
 import { getSharedQueryClient } from '@/lib/utils/getSharedQueryClient';
 import { handleInviteAccess } from '@/lib/utils/invite/handleInviteAcess';
+import { isPlanView, PlanView } from '@/lib/utils/planView';
 import { supabaseAdmin, supabaseUser } from '@/lib/utils/supabase';
 import { RpcError } from '@/types/errors';
+
+const VIEWS = {
+  default: PlanDetailContainer,
+  vertical: VerticalContainer,
+  overview: OverviewContainer,
+} satisfies Record<PlanView, React.ComponentType<{ planId: string; hasSession: boolean }>>;
 
 export default async function PlanDetail({
   params,
@@ -46,22 +54,19 @@ export default async function PlanDetail({
     throw error;
   }
 
+  const currentView: PlanView = isPlanView(view) ? view : 'default';
+  const View = VIEWS[currentView];
+
   return (
     <>
       <Suspense fallback={null}>
         <InviteEditorHandler hasInviteToken={!!inviteToken} />
       </Suspense>
-      {view === 'overview' ? (
-        <OverviewContainer
-          planId={id}
-          hasSession={!!session}
-        />
-      ) : (
-        <PlanDetailContainer
-          planId={id}
-          hasSession={!!session}
-        />
-      )}
+      <View
+        planId={id}
+        hasSession={!!session}
+      />
+      ;
     </>
   );
 }

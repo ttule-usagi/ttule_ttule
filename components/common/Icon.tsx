@@ -41,6 +41,7 @@ import PageRight from '@/assets/icons/page-right.svg';
 import Plus from '@/assets/icons/plus.svg';
 import RatingStar from '@/assets/icons/rating-star.svg';
 import RoundStar from '@/assets/icons/round-star.svg';
+import Rows from '@/assets/icons/rows.svg';
 import Search from '@/assets/icons/search.svg';
 import Setting from '@/assets/icons/settings.svg';
 import Share from '@/assets/icons/share.svg';
@@ -96,6 +97,7 @@ export const ICONS = {
   AddPlanDate,
   ArrowRightCirle,
   HelpCircle,
+  Rows,
 } as const;
 
 export type IconName = keyof typeof ICONS;

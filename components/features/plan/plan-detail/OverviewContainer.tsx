@@ -230,17 +230,22 @@ export default function OverviewContainer({ planId, hasSession }: { planId: stri
           }
         >
           {schedules.map((schedule, index) => (
-            <OverviewDayEntry
+            <div
               key={schedule.id}
-              planId={planId}
-              plan={plan}
-              schedule={schedule}
-              schedules={schedules}
-              previewItems={crossDayPreview?.scheduleId === schedule.id ? crossDayPreview.items : undefined}
-              initialItems={index === 0 ? firstScheduleItems : undefined}
-              hasSession={hasSession}
-              onOpenPlaceDetail={(item) => handleClickPlaceItem(item.placeId)}
-            />
+              className='snap-start w-[calc(100vw-1rem)] md:w-102 shrink-0'
+            >
+              <OverviewDayEntry
+                key={schedule.id}
+                planId={planId}
+                plan={plan}
+                schedule={schedule}
+                schedules={schedules}
+                previewItems={crossDayPreview?.scheduleId === schedule.id ? crossDayPreview.items : undefined}
+                initialItems={index === 0 ? firstScheduleItems : undefined}
+                hasSession={hasSession}
+                onOpenPlaceDetail={(item) => handleClickPlaceItem(item.placeId)}
+              />
+            </div>
           ))}
           <div className=' mr-5 self-center shrink-0 snap-end scroll-mr-3'>
             <Icon

@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import Link from 'next/link';
+import { useSearchParams } from 'next/navigation';
 
 import { Icon } from '@/components/common/Icon';
 import { useGetPlanDetail } from '@/hooks/plan/useGetPlanDetail';
@@ -12,6 +13,7 @@ import { Role } from '@/types/shareOption';
 
 import LobbyPlanActionMenu from './lobby/LobbyPlanActionMenu';
 import PlanViewToggle from './plan-detail/panelItemDetail/PlanViewToggle';
+import PlanViewToggleMobile from './plan-detail/panelItemDetail/PlanViewToggleMobile';
 
 interface PlanHeaderProps {
   planId: string;
@@ -28,6 +30,9 @@ function formatDateRange(departureDate: string | null, arrivalDate: string | nul
 }
 
 export default function PlanHeader({ planId, hasSession }: PlanHeaderProps) {
+  const searchParams = useSearchParams();
+  const isVertical = searchParams.get('view') === 'vertical';
+
   const { data } = useGetPlanDetail(planId);
   const { plan, members } = data;
 
@@ -38,7 +43,9 @@ export default function PlanHeader({ planId, hasSession }: PlanHeaderProps) {
   const AUTHORIZED_ROLES: Role[] = ['master', 'editor'];
 
   return (
-    <div className='absolute top-0 right-0 flex gap-4 items-end md:p-5 z-10 w-full md:w-auto'>
+    <div
+      className={`absolute top-0 right-0 flex gap-4 items-end md:p-5 z-10 w-full md:w-auto ${isVertical ? 'fixed z-30' : ''}`}
+    >
       {/* 홈/레이아웃 모드 전환 버튼 */}
       <div className='hidden md:flex gap-3 items-center shrink-0'>
         <Link href='/lobby'>
@@ -102,10 +109,19 @@ export default function PlanHeader({ planId, hasSession }: PlanHeaderProps) {
               className='text-brand-blue-600'
             />
           </button> */}
-          <PlanViewToggle
-            planId={planId}
-            mode={'mobile'}
-          />
+          <Link
+            href={'/lobby'}
+            className='block md:hidden'
+          >
+            <Icon
+              name='Luggage'
+              size={32}
+              className='text-brand-blue-600'
+            />
+          </Link>
+          <div className='block md:hidden'>
+            <PlanViewToggleMobile planId={planId} />
+          </div>
           {hasSession && (
             <LobbyPlanActionMenu
               id={planId}
