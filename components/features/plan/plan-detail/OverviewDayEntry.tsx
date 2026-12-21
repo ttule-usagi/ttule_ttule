@@ -14,7 +14,7 @@ interface OverviewDayEntryProps {
   hasSession: boolean;
   onOpenPlaceDetail: (item: PlanItem) => void;
   variant?: Extract<PlanDayPanelVariant, 'stacked' | 'vertical'>;
-  onOpenMap: () => void;
+  onOpenMap?: () => void;
 }
 
 // OverviewDayEntry.tsx
@@ -43,7 +43,7 @@ export function OverviewDayEntry({
   return (
     <div
       ref={ref}
-      className='h-full'
+      className='h-full w-full'
     >
       <PlanDayPanel
         planId={planId}

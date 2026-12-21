@@ -40,7 +40,7 @@ export default function PanelHeader({
   onStartEdit: () => void;
   onCancel: () => void;
   onSave: () => void;
-  onOpenMap: () => void;
+  onOpenMap?: () => void;
 }) {
   const { open } = useModalStore();
   const [isChangingDay, setIsChangingDay] = useState(false);

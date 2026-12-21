@@ -33,7 +33,7 @@ interface PlanDayPanelProps {
   onNext?: () => void;
   onOpenPlaceDetail: (item: PlanItem) => void;
   hasSession: boolean;
-  onOpenMap: () => void;
+  onOpenMap?: () => void;
 }
 
 export default function PlanDayPanel({
@@ -140,7 +140,7 @@ export default function PlanDayPanel({
   return (
     <div
       ref={setNodeRef}
-      className={`relative w-full max-w-118 ${isVertical ? '' : 'h-full'}`}
+      className={`relative w-full ${isVertical ? '' : 'h-full'}`}
     >
       {/* 이전 화살표 */}
       {!isStacked && currentIndex > 0 && !isEditingAll && (
@@ -178,7 +178,9 @@ export default function PlanDayPanel({
 
       <div
         className={`bg-line-pattern-blue rounded-lg shadow-xl flex flex-col overflow-hidden ${
-          isVertical ? 'relative' : `absolute top-0 bottom-0 ${!isStacked ? 'left-8 right-8' : 'md:min-w-97'}`
+          isVertical
+            ? 'relative rounded-none'
+            : `absolute top-0 bottom-0 ${!isStacked ? 'left-8 right-8' : 'md:min-w-97 w-full '}`
         }`}
       >
         {/* 우표장식 (배경 느낌으로 absolute 띄움) */}
