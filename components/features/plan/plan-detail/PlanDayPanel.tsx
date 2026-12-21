@@ -33,6 +33,7 @@ interface PlanDayPanelProps {
   onNext?: () => void;
   onOpenPlaceDetail: (item: PlanItem) => void;
   hasSession: boolean;
+  onOpenMap: () => void;
 }
 
 export default function PlanDayPanel({
@@ -49,6 +50,7 @@ export default function PlanDayPanel({
   isFetching,
   hasSession,
   onOpenPlaceDetail,
+  onOpenMap,
 }: PlanDayPanelProps) {
   const queryClient = useQueryClient();
 
@@ -203,6 +205,7 @@ export default function PlanDayPanel({
           onStartEdit={handleStartEditAll}
           onCancel={handleCancelEditAll}
           onSave={handleSaveAll}
+          onOpenMap={onOpenMap}
         />
 
         {/* 2. 아이템 목록 (스크롤 영역) */}

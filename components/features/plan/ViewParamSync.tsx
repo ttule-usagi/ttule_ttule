@@ -12,6 +12,8 @@ export default function ViewParamSync() {
   const isWide = useMediaQuery(MD_QUERY);
 
   useEffect(() => {
+    if (searchParams.get('view') === 'overview') return;
+
     // 하이드레이션 중의 값이 아닌 실제 화면 폭을 읽습니다
     const isNarrow = !window.matchMedia(MD_QUERY).matches;
     const params = new URLSearchParams(searchParams.toString());

@@ -14,6 +14,7 @@ interface OverviewDayEntryProps {
   hasSession: boolean;
   onOpenPlaceDetail: (item: PlanItem) => void;
   variant?: Extract<PlanDayPanelVariant, 'stacked' | 'vertical'>;
+  onOpenMap: () => void;
 }
 
 // OverviewDayEntry.tsx
@@ -27,6 +28,7 @@ export function OverviewDayEntry({
   hasSession,
   onOpenPlaceDetail,
   variant = 'stacked',
+  onOpenMap,
 }: OverviewDayEntryProps) {
   const { ref, inView } = useInViewOnce('400px');
 
@@ -53,6 +55,7 @@ export function OverviewDayEntry({
         hasSession={hasSession}
         onOpenPlaceDetail={onOpenPlaceDetail}
         variant={variant}
+        onOpenMap={onOpenMap}
       />
     </div>
   );

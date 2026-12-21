@@ -24,6 +24,7 @@ import { scheduleItemsQueryOptions } from '@/hooks/plan/useGetScheduleItems';
 import { useMovePlanItem } from '@/hooks/plan/useMovePlanItem';
 import { useDragScroll } from '@/hooks/useDragScroll';
 import { addPlanItemFromPlaceListItem } from '@/lib/actions/planItem';
+import { openMapDay } from '@/lib/utils/mapDayParam';
 import { Place } from '@/types/placeList';
 import { PlanItem } from '@/types/plan';
 
@@ -33,6 +34,7 @@ import PlanPlaceListContainer from '../PlaceList/PlanPlaceListContainer';
 
 import { OverviewDayEntry } from './OverviewDayEntry';
 import { PlanDragPreview } from './panelItemDetail/PlanDragPreview';
+import PlanMapOverlay from './PlanMapOverlay';
 
 export default function VerticalContainer({ planId, hasSession }: { planId: string; hasSession: boolean }) {
   const queryClient = useQueryClient();
@@ -240,6 +242,7 @@ export default function VerticalContainer({ planId, hasSession }: { planId: stri
                 hasSession={hasSession}
                 onOpenPlaceDetail={(item) => handleClickPlaceItem(item.placeId)}
                 variant='vertical'
+                onOpenMap={() => openMapDay(index + 1)}
               />
             </div>
           ))}
@@ -257,6 +260,7 @@ export default function VerticalContainer({ planId, hasSession }: { planId: stri
           {/* 스크롤 끝 여백용 스페이서 */}
         </div>
         {hasSession && <PlanPlaceListContainer planId={planId} />}
+        <PlanMapOverlay planId={planId} />
 
         {isOpenPlaceModal &&
           selectedId &&
