@@ -5,6 +5,7 @@ import InviteEditorHandler from '@/components/features/invite/InviteEditorHandle
 import OverviewContainer from '@/components/features/plan/plan-detail/OverviewContainer';
 import PlanDetailContainer from '@/components/features/plan/plan-detail/PlanDetailContainer';
 import VerticalContainer from '@/components/features/plan/plan-detail/VerticalContainer';
+import ViewParamSync from '@/components/features/plan/ViewParamSync';
 import { planDetailQueryOptions } from '@/hooks/plan/useGetPlanDetail';
 import { getPlanDetail } from '@/lib/actions/api/plan';
 import { auth } from '@/lib/utils/auth';
@@ -61,12 +62,12 @@ export default async function PlanDetail({
     <>
       <Suspense fallback={null}>
         <InviteEditorHandler hasInviteToken={!!inviteToken} />
+        <ViewParamSync />
       </Suspense>
       <View
         planId={id}
         hasSession={!!session}
       />
-      ;
     </>
   );
 }
