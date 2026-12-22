@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 
+import { MD_QUERY } from '@/lib/constants/responsive';
 import { usePlaceSelectionStore } from '@/lib/store/placeSelectionStore';
 
 export const useScrollToSelectedPlace = () => {
@@ -9,7 +10,7 @@ export const useScrollToSelectedPlace = () => {
   useEffect(() => {
     if (!selectedId) return;
     const el = containerRef.current?.querySelector(`[data-place-id="${selectedId}"]`);
-    el?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+    el?.scrollIntoView({ block: window.matchMedia(MD_QUERY).matches ? 'center' : 'start', behavior: 'smooth' });
   }, [selectedId]);
 
   return containerRef;
