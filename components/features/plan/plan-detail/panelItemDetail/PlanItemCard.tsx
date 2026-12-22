@@ -84,7 +84,10 @@ export default function PlanItemCard({
   };
 
   return (
-    <div className='relative bg-white hover:bg-brand-gray-50 rounded-2 shadow-lg  overflow-hidden rounded-sm'>
+    <div
+      data-place-id={item.placeId}
+      className='relative bg-white hover:bg-brand-gray-50 rounded-2 shadow-lg  overflow-hidden rounded-sm'
+    >
       <NotchRows />
       {/* 왼쪽 색상 바- 추후 가장 최근 수정된 컴포넌트 표기 적용예정 */}
       {/* <div
