@@ -1,9 +1,11 @@
 'use client';
 
-import GoogleMapJS from '../../map/GoogleMapJS';
 import { useMemo } from 'react';
+
 import { useGetPlaceListPlacesCoordinate } from '@/hooks/place-list/useGetPlaceListPlacesCoordinate';
+
 import GoogleMapEmbed from '../../map/GoogleMapEmbed';
+import GoogleMapJS from '../../map/GoogleMapJS';
 
 export default function PlaceListDetailJSMap({ listId }: { listId: string }) {
   const { data: places } = useGetPlaceListPlacesCoordinate(listId);
@@ -12,6 +14,7 @@ export default function PlaceListDetailJSMap({ listId }: { listId: string }) {
       places
         .filter((item) => item.latitude && item.longitude)
         .map((item) => ({
+          corePlaceId: item.corePlaceId,
           lat: item.latitude!,
           lng: item.longitude!,
           placeName: item.customName,
