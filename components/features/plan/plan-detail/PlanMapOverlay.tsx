@@ -89,19 +89,19 @@ function MapDayView({ planId, day, isOpen }: { planId: string; day: number; isOp
             className=''
           />
         </button>
-        <h2 className='text-[20px] font-semibold tracking-[-0.03em] text-[#264697]'>지도뷰</h2>
+        <h2 className='typo-sub-title tracking-[-0.03em] text-brand-blue-800'>지도뷰</h2>
       </header>
 
-      <div className='flex shrink-0 items-center justify-center gap-[7px] bg-[#3a5ebb] px-4 py-2 tracking-[-0.02em] text-white'>
-        <span className='text-base font-semibold'>{index + 1}일차</span>
-        {dateLabel && <span className='text-sm'>{dateLabel}</span>}
+      <div className='flex shrink-0 items-center justify-center gap-1.5 bg-brand-blue-700 px-4 py-2 tracking-[-0.02em] text-white'>
+        <span className='text-typo-base-bold'>{index + 1}일차</span>
+        {dateLabel && <span className='text-typo-description'>{dateLabel}</span>}
       </div>
 
-      <div className='flex shrink-0 justify-center gap-1.5 bg-[#eff1f5] py-2'>
+      <div className='flex shrink-0 justify-center gap-1.5 bg-brand-gray-100 py-2'>
         {schedules.map((s, i) => (
           <span
             key={s.id}
-            className={`size-[7px] rounded-full ${i === index ? 'bg-[#3a5ebb]' : 'bg-[#b9c0d4]'}`}
+            className={`size-[7px] rounded-full ${i === index ? 'bg-brand-blue-700' : 'bg-brand-gray-300'}`}
           />
         ))}
       </div>
@@ -129,11 +129,11 @@ function MapDayView({ planId, day, isOpen }: { planId: string; day: number; isOp
             type='button'
             onClick={() => changeMapDay(index)}
             aria-label='이전 일차'
-            className='absolute left-4 top-1/2 z-10 size-[45px] -translate-y-1/2'
+            className='absolute left-4 top-1/2 z-10 size-8 -translate-y-1/2'
           >
             <Icon
               name='PageLeft'
-              size={42}
+              size={32}
               className='text-neon-green hover:text-neon-hover'
             />
           </button>
@@ -143,11 +143,11 @@ function MapDayView({ planId, day, isOpen }: { planId: string; day: number; isOp
             type='button'
             onClick={() => changeMapDay(index + 2)}
             aria-label='다음 일차'
-            className='absolute right-4 top-1/2 z-10 size-[45px] -translate-y-1/2'
+            className='absolute right-4 top-1/2 z-10 size-8 -translate-y-1/2'
           >
             <Icon
               name='PageRight'
-              size={42}
+              size={32}
               className='text-neon-green hover:text-neon-hover'
             />
           </button>
