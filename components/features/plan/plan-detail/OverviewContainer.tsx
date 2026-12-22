@@ -4,9 +4,10 @@ import {
   DndContext,
   DragOverlay,
   DragStartEvent,
-  PointerSensor,
   useSensor,
   useSensors,
+  MouseSensor,
+  TouchSensor,
   DragOverEvent,
   type DragEndEvent,
   closestCenter,
@@ -42,14 +43,12 @@ export default function OverviewContainer({ planId, hasSession }: { planId: stri
   const { isOpenPlaceModal, selectedId, handleClickPlaceItem, handleClosePlaceDetailModal } = useOpenPlaceDetailModal();
 
   const sensors = useSensors(
-    useSensor(PointerSensor, {
-      activationConstraint: {
-        delay: 500,
-        tolerance: {
-          x: 5,
-          y: 5,
-        },
-      },
+    useSensor(MouseSensor, {
+      activationConstraint: { delay: 500, tolerance: { x: 5, y: 5 } },
+    }),
+    useSensor(TouchSensor, {
+      // 500ms는 모바일에서 길게 느껴져서 250ms 정도를 권합니다
+      activationConstraint: { delay: 250, tolerance: { x: 8, y: 8 } },
     }),
   );
   const { mutate: movePlanItem } = useMovePlanItem({ planId });
@@ -223,11 +222,11 @@ export default function OverviewContainer({ planId, hasSession }: { planId: stri
         <div
           ref={dragScrollRef}
           {...dragHandler}
-          className={
+          className={` ${
             isSingleSchedule
               ? `flex flex-row ml-23 justify-start lg:justify-center lg:ml-0 pt-23 pb-6 h-screen overflow-x-auto ${isPlaceListOpen ? 'ml-98 xl:ml-114' : ''}`
               : `flex flex-row pt-14 md:pt-23 pb-1  md:pb-6 pr-4 h-screen overflow-x-auto snap-x snap-mandatory md:snap-none gap-3 md:ml-23 ${isPlaceListOpen ? 'ml-98 xl:ml-114' : ''}`
-          }
+          }`}
         >
           {schedules.map((schedule, index) => (
             <div

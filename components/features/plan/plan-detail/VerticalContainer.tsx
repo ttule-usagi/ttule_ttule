@@ -4,7 +4,8 @@ import {
   DndContext,
   DragOverlay,
   DragStartEvent,
-  PointerSensor,
+  MouseSensor,
+  TouchSensor,
   useSensor,
   useSensors,
   DragOverEvent,
@@ -43,14 +44,12 @@ export default function VerticalContainer({ planId, hasSession }: { planId: stri
   const { isOpenPlaceModal, selectedId, handleClickPlaceItem, handleClosePlaceDetailModal } = useOpenPlaceDetailModal();
 
   const sensors = useSensors(
-    useSensor(PointerSensor, {
-      activationConstraint: {
-        delay: 500,
-        tolerance: {
-          x: 5,
-          y: 5,
-        },
-      },
+    useSensor(MouseSensor, {
+      activationConstraint: { delay: 500, tolerance: { x: 5, y: 5 } },
+    }),
+    useSensor(TouchSensor, {
+      // 500ms는 모바일에서 길게 느껴져서 250ms 정도를 권합니다
+      activationConstraint: { delay: 250, tolerance: { x: 8, y: 8 } },
     }),
   );
   const { mutate: movePlanItem } = useMovePlanItem({ planId });
