@@ -1,6 +1,7 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
+import { useSession } from 'next-auth/react';
 import { useEffect, useRef, useState } from 'react';
 
 import { MD_QUERY } from '@/lib/constants/responsive';
@@ -36,11 +37,17 @@ export default function GoogleMapJS({
   const selectedId = usePlaceSelectionStore((s) => s.selectedId);
   const prevSelectedRef = useRef<string | null>(null);
   const router = useRouter();
-  const isDesktop = window.matchMedia(MD_QUERY).matches;
+  const { status } = useSession();
+  const authRef = useRef(false);
 
   // 지도 초기화
   // 지도 초기화 완료 여부를 상태로 관리
   const [isMapReady, setIsMapReady] = useState(false);
+
+  // 인증 ref 갱신용 effect
+  useEffect(() => {
+    authRef.current = status === 'authenticated';
+  }, [status]);
 
   useEffect(() => {
     if (!mapRef.current) return;
@@ -173,7 +180,8 @@ export default function GoogleMapJS({
 
         // 마커 클릭: 모달 띄우기 위한 corePlaceId 세팅
         marker.addEventListener('gmp-click', () => {
-          usePlaceSelectionStore.getState().setSelectedPlace(coord.corePlaceId, isDesktop); // 모바일에서는 모달 오픈 X
+          const canOpenModal = window.matchMedia(MD_QUERY).matches && authRef.current; // 권한 없거나, 모바일이면 모달 오픈 X
+          usePlaceSelectionStore.getState().setSelectedPlace(coord.corePlaceId, canOpenModal);
         });
 
         markersRef.current.set(coord.corePlaceId, { marker, markerDiv });
@@ -190,7 +198,7 @@ export default function GoogleMapJS({
     };
 
     updateMarkers();
-  }, [isMapReady, coordinates, router, isDesktop]);
+  }, [isMapReady, coordinates, router]);
 
   // 포커싱
   useEffect(() => {
