@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useAddPlanMemoItem } from '@/hooks/plan/useAddPlanMemoItem';
 import { useMovePlanItem } from '@/hooks/plan/useMovePlanItem';
 import { useUpdatePlanItem } from '@/hooks/plan/useUpdatePlanItem';
+import { useScrollToSelectedPlace } from '@/hooks/useScrollToSelectedPlace';
 import { ActionResult } from '@/types/errors';
 import { PlanInfo, PlanItem, PlanSchedule } from '@/types/plan';
 import { Role } from '@/types/shareOption';
@@ -44,6 +45,7 @@ export function PlaceItems({
   const [changingScheduleItem, setChangingScheduleItem] = useState<PlanItem | null>(null);
   const { mutate: moveToSchedule, isPending: isMoving } = useMovePlanItem({ planId });
   const [routeModalItemId, setRouteModalItemId] = useState<string | null>(null);
+  const containerRef = useScrollToSelectedPlace();
 
   // 장소/메모 수정 훅
   const { addMemoItem, isSubmitting: isAdding } = useAddPlanMemoItem();
@@ -94,6 +96,7 @@ export function PlaceItems({
   return (
     <>
       <div
+        ref={containerRef}
         data-vertical-scroll
         className='flex-1 min-h-0 overflow-y-auto no-scrollbar flex flex-col gap-2 mt-7 px-4 pb-4 z-10'
       >
