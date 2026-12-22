@@ -8,6 +8,7 @@ import { createPortal } from 'react-dom';
 import { QueryBoundary } from '@/components/common/ui/boundary/Queryboundary';
 import GoogleMapEmbed from '@/components/features/map/GoogleMapEmbed';
 import { useOpenPlaceDetailModal } from '@/hooks/place/useOpenPlaceDetailModal';
+import { MD_QUERY } from '@/lib/constants/responsive';
 
 import CorePlaceDetailContainer from '../place/CorePlaceDetailContainer';
 
@@ -16,8 +17,6 @@ import CoreSearchResultList from './CoreSearchResultList';
 interface CoreSearchContainerProps {
   keyword: string;
 }
-
-const MD_QUERY = '(min-width: 768px)';
 
 export default function CoreSearchContainer({ keyword }: CoreSearchContainerProps) {
   const router = useRouter();

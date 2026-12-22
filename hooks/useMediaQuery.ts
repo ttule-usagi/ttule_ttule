@@ -1,7 +1,5 @@
 import { useCallback, useSyncExternalStore } from 'react';
 
-export const MD_QUERY = '(width >= 48rem)'; // (min-width: 768px)
-
 export const useMediaQuery = (query: string, serverFallback = false) => {
   const subscribe = useCallback(
     (onStoreChange: () => void) => {

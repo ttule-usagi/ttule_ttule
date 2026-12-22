@@ -12,7 +12,8 @@ import {
 } from '@floating-ui/react';
 import { useState } from 'react';
 
-import { MD_QUERY, useMediaQuery } from '@/hooks/useMediaQuery';
+import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { MD_QUERY } from '@/lib/constants/responsive';
 
 import { DropdownContent } from './DropdownContext';
 import DropDownItem from './Item';

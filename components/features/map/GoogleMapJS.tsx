@@ -36,6 +36,7 @@ export default function GoogleMapJS({
   const selectedId = usePlaceSelectionStore((s) => s.selectedId);
   const prevSelectedRef = useRef<string | null>(null);
   const router = useRouter();
+  const isDesktop = window.matchMedia(MD_QUERY).matches;
 
   // 지도 초기화
   // 지도 초기화 완료 여부를 상태로 관리
@@ -172,7 +173,6 @@ export default function GoogleMapJS({
 
         // 마커 클릭: 모달 띄우기 위한 corePlaceId 세팅
         marker.addEventListener('gmp-click', () => {
-          const isDesktop = window.matchMedia(MD_QUERY).matches;
           usePlaceSelectionStore.getState().setSelectedPlace(coord.corePlaceId, isDesktop); // 모바일에서는 모달 오픈 X
         });
 
@@ -190,7 +190,7 @@ export default function GoogleMapJS({
     };
 
     updateMarkers();
-  }, [isMapReady, coordinates, router]);
+  }, [isMapReady, coordinates, router, isDesktop]);
 
   // 포커싱
   useEffect(() => {
