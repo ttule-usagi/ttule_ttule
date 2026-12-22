@@ -1,11 +1,15 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useEffect, useRef, useState } from 'react';
 
+import { MD_QUERY } from '@/lib/constants/responsive';
+import { usePlaceSelectionStore } from '@/lib/store/placeSelectionStore';
 import { CATEGORY_COLORS, CATEGORY_EMOJI } from '@/lib/utils/placeCategory';
 import type { PlaceCategory } from '@/types/corePlace';
 
 interface MapCoordinate {
+  corePlaceId: string;
   lat: number;
   lng: number;
   placeName: string;
@@ -26,7 +30,12 @@ export default function GoogleMapJS({
 }: GoogleMapJSProps) {
   const mapRef = useRef<HTMLDivElement>(null);
   const mapInstanceRef = useRef<google.maps.Map | null>(null);
-  const markersRef = useRef<google.maps.marker.AdvancedMarkerElement[]>([]);
+  const markersRef = useRef<
+    Map<string, { marker: google.maps.marker.AdvancedMarkerElement; markerDiv: HTMLDivElement }>
+  >(new Map());
+  const selectedId = usePlaceSelectionStore((s) => s.selectedId);
+  const prevSelectedRef = useRef<string | null>(null);
+  const router = useRouter();
 
   // 지도 초기화
   // 지도 초기화 완료 여부를 상태로 관리
@@ -36,7 +45,7 @@ export default function GoogleMapJS({
     if (!mapRef.current) return;
     if (mapInstanceRef.current) return;
 
-    let cancelled = false; // ← 추가
+    let cancelled = false;
 
     const checkGoogle = setInterval(() => {
       if (typeof google === 'undefined' || !google.maps || typeof google.maps.importLibrary !== 'function') return;
@@ -79,14 +88,13 @@ export default function GoogleMapJS({
     const updateMarkers = async () => {
       const { AdvancedMarkerElement } = (await google.maps.importLibrary('marker')) as google.maps.MarkerLibrary;
 
-      markersRef.current.forEach((marker) => {
-        marker.map = null;
-      });
-      markersRef.current = [];
+      markersRef.current.forEach(({ marker }) => (marker.map = null));
+      markersRef.current.clear();
 
       if (coordinates.length === 0) return;
 
-      const newMarkers = coordinates.map((coord) => {
+      coordinates.forEach((coord) => {
+        if (!coord.corePlaceId || markersRef.current.has(coord.corePlaceId)) return; // id 없거나 중복 마커 있으면 제거
         const category = coord.category as PlaceCategory | null;
         const bgColor = category ? CATEGORY_COLORS[category] : '#C0C8E0';
         const emoji = category ? CATEGORY_EMOJI[category] : '📍';
@@ -98,6 +106,7 @@ export default function GoogleMapJS({
           display: flex;
           flex-direction: column;
           align-items: center;
+          cursor: pointer;
         `;
 
         // 원형 배경
@@ -158,12 +167,17 @@ export default function GoogleMapJS({
           position: { lat: coord.lat, lng: coord.lng },
           content: markerDiv,
           title: coord.placeName,
+          gmpClickable: true,
         });
 
-        return marker;
-      });
+        // 마커 클릭: 모달 띄우기 위한 corePlaceId 세팅
+        marker.addEventListener('gmp-click', () => {
+          const isDesktop = window.matchMedia(MD_QUERY).matches;
+          usePlaceSelectionStore.getState().setSelectedPlace(coord.corePlaceId, isDesktop); // 모바일에서는 모달 오픈 X
+        });
 
-      markersRef.current = newMarkers;
+        markersRef.current.set(coord.corePlaceId, { marker, markerDiv });
+      });
 
       if (coordinates.length > 1) {
         const bounds = new google.maps.LatLngBounds();
@@ -176,7 +190,40 @@ export default function GoogleMapJS({
     };
 
     updateMarkers();
-  }, [isMapReady, coordinates]);
+  }, [isMapReady, coordinates, router]);
+
+  // 포커싱
+  useEffect(() => {
+    const map = mapInstanceRef.current;
+    if (!map) return;
+
+    // 이전 선택 장소 해제
+    if (prevSelectedRef.current) {
+      const prev = markersRef.current.get(prevSelectedRef.current);
+      if (prev) {
+        prev.markerDiv.style.transform = '';
+        prev.marker.zIndex = null;
+      }
+    }
+
+    if (!selectedId) {
+      prevSelectedRef.current = null;
+      return;
+    }
+    const target = markersRef.current.get(selectedId);
+    if (!target?.marker.position) return;
+
+    map.panTo(target.marker.position);
+    if ((map.getZoom() ?? 0) < 10) map.setZoom(12);
+    target.markerDiv.style.transform = 'scale(1.2)';
+    target.marker.zIndex = 1000;
+    prevSelectedRef.current = selectedId;
+  }, [selectedId, isMapReady]);
+
+  // 현재 지도 화면 이탈하면 장소 선택 초기화
+  useEffect(() => {
+    return () => usePlaceSelectionStore.getState().clear();
+  }, []);
 
   return (
     <div
