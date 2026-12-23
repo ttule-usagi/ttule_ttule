@@ -11,8 +11,10 @@ import GoogleSearchResultListItem from '@/components/features/search/GoogleSearc
 import SearchInteraction from '@/components/features/search/SearchInteraction';
 import { useGooglePlaceDetail } from '@/hooks/google-search/useGooglePlaceDetail';
 import { useGoogleSearch } from '@/hooks/google-search/useGoogleSearch';
+import { useLastCountry } from '@/hooks/new-place/useLastCountry';
 import { useModalStore } from '@/lib/store/modalStore';
 import { COUNTRIES, type Country } from '@/lib/utils/countries';
+import { saveLastCountry } from '@/lib/utils/lastCountry';
 import { SelectedGooglePlace } from '@/types/googleSearchApiDetail';
 
 export default function GoogleSearchContent() {
@@ -21,10 +23,12 @@ export default function GoogleSearchContent() {
   // (자동으로 검색을 시작하지는 않음 — URL 직접 진입 시 의도치 않은 외부 API 호출을 막기 위함)
   const [query, setQuery] = useState(() => searchParams.get('query') ?? '');
   const [submittedQuery, setSubmittedQuery] = useState('');
-  const [country, setCountry] = useState<Country>(COUNTRIES[0]);
   const [selectedPlace, setSelectedPlace] = useState<SelectedGooglePlace | null>(null);
   const [isDetailModalOpen, setIsDetailModalOpen] = useState(false);
   const [isNewPlaceModalOpen, setIsNewPlaceModalOpen] = useState(false);
+  const savedCountry = useLastCountry();
+  const [selectedCountry, setSelectedCountry] = useState<Country | null>(null);
+  const country = selectedCountry ?? savedCountry ?? COUNTRIES[0];
 
   const { open } = useModalStore();
 
@@ -63,10 +67,16 @@ export default function GoogleSearchContent() {
   // selectedPlace에 additionalData 합치기
   const enrichedPlace = selectedPlace && additionalData ? { ...selectedPlace, additionalData } : null;
 
+  // 저장: 선택할 때
+  const handleCountryChange = (next: Country) => {
+    saveLastCountry(next);
+    setSelectedCountry(next);
+  };
+
   return (
     <div className='relative overflow-hidden'>
       {/* 구글 embed 영역 */}
-      <div className='absolute inset-0 pl-102'>
+      <div className='hidden md:absolute md:block inset-0 md:pl-102'>
         <GoogleMapEmbed
           mode={selectedPlace ? 'place' : submittedQuery ? 'search' : 'view'}
           googlePlaceId={selectedPlace?.id}
@@ -74,7 +84,7 @@ export default function GoogleSearchContent() {
         />
       </div>
 
-      <div className='relative h-screen bg-line-pattern bg-brand-blue-50 max-w-102 p-4 flex flex-col z-10'>
+      <div className='relative h-screen bg-line-pattern bg-brand-blue-50 md:max-w-102 p-4 flex flex-col z-10'>
         {/* 검색 폼 */}
         <SearchForm
           query={query}
@@ -83,7 +93,7 @@ export default function GoogleSearchContent() {
           onClear={handleClearQuery}
           isSearching={isSearching}
           country={country}
-          onCountryChange={setCountry}
+          onCountryChange={handleCountryChange}
         />
 
         {/* 결과 리스트 */}
