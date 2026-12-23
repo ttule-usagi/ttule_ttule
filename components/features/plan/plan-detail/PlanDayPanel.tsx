@@ -136,11 +136,12 @@ export default function PlanDayPanel({
 
   const isVertical = variant === 'vertical';
   const isStacked = variant === 'stacked' || isVertical;
+  const isSingle = schedules.length === 1;
 
   return (
     <div
       ref={setNodeRef}
-      className={`relative w-full ${isVertical ? '' : 'h-full'}`}
+      className={`relative w-full ${isVertical ? '' : 'h-full'} ${isSingle ? 'h-full' : ''}`}
     >
       {/* 이전 화살표 */}
       {!isStacked && currentIndex > 0 && !isEditingAll && (
@@ -181,7 +182,7 @@ export default function PlanDayPanel({
           isVertical
             ? 'relative rounded-none'
             : `absolute top-0 bottom-0 ${!isStacked ? 'left-8 right-8' : 'md:min-w-97 w-full '}`
-        }`}
+        } ${isSingle ? 'h-full' : ''}`}
       >
         {/* 우표장식 (배경 느낌으로 absolute 띄움) */}
         <div className='absolute -top-[11px] right-7 pointer-events-none z-0'>

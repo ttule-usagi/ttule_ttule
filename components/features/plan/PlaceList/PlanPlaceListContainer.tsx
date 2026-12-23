@@ -30,13 +30,13 @@ export default function PlanPlaceListContainer({ planId }: PlanPlaceListContaine
   return (
     <>
       <div
-        className={`fixed top-0 h-screen z-10 transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 h-screen z-31 transition-transform duration-300 ease-in-out ${
           isOpen ? 'translate-x-0' : '-translate-x-full'
         }`}
       >
-        <div className='relative h-full max-w-102 min-w-85 w-[26vw]'>
+        <div className='relative h-full w-[calc(100vw-3rem)] sm:w-[50vw] md:max-w-102 md:min-w-85 md:w-[26vw]'>
           {/* 패널 */}
-          <section className='h-full pt-23.5 px-4 pb-7 overflow-y-auto bg-line-pattern border-r border-brand-blue-700'>
+          <section className='h-full pt-7 md:pt-23.5 px-4 pb-7 overflow-y-auto bg-line-pattern border-r border-brand-blue-700 z-10'>
             <PlanPlaceListSection planId={planId} />
           </section>
           <AuthorityWrapper
@@ -45,19 +45,19 @@ export default function PlanPlaceListContainer({ planId }: PlanPlaceListContaine
           >
             <button
               onClick={toggle}
-              className='hidden md:flex absolute top-1/2 -translate-y-1/2 left-full  items-center justify-center h-13 bg-brand-blue-700 rounded-r-[8px] shadow-lg hover:bg-brand-blue-800'
+              className='flex absolute bottom-15 md:top-1/2 md:-translate-y-1/2 left-full items-center justify-center h-13 bg-neon-green md:bg-brand-blue-700 rounded-r-[8px] shadow-lg hover:bg-brand-blue-800'
             >
               {!isOpen && (
                 <Icon
                   name='Bookmark'
                   size={30}
-                  className='text-white ml-3'
+                  className='text-brand-blue-700 md:text-white ml-3'
                 />
               )}
               <Icon
                 name={isOpen ? 'ChevronLeft' : 'ChevronRight'}
                 size={40}
-                className='text-white'
+                className='text-brand-blue-700 md:text-white'
               />
             </button>
           </AuthorityWrapper>

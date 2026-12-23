@@ -224,8 +224,8 @@ export default function OverviewContainer({ planId, hasSession }: { planId: stri
           {...dragHandler}
           className={` ${
             isSingleSchedule
-              ? `flex flex-row ml-23 justify-start lg:justify-center lg:ml-0 pt-23 pb-6 h-screen overflow-x-auto ${isPlaceListOpen ? 'ml-98 xl:ml-114' : ''}`
-              : `flex flex-row pt-14 md:pt-23 pb-1  md:pb-6 pr-4 h-screen overflow-x-auto snap-x snap-mandatory md:snap-none gap-3 md:ml-23 ${isPlaceListOpen ? 'ml-98 xl:ml-114' : ''}`
+              ? `flex flex-row md:ml-23 justify-start lg:justify-center lg:ml-0 pt-14 md:pt-23 pb-1 md:pb-6 h-screen overflow-x-auto ${isPlaceListOpen ? 'md:ml-98 xl:ml-114' : ''}`
+              : `flex flex-row pt-14 md:pt-23 pb-1  md:pb-6 pr-4 h-screen overflow-x-auto snap-x snap-mandatory md:snap-none gap-3 md:ml-23 ${isPlaceListOpen ? 'md:ml-98 xl:ml-114' : ''}`
           }`}
         >
           {schedules.map((schedule, index) => (
@@ -246,7 +246,7 @@ export default function OverviewContainer({ planId, hasSession }: { planId: stri
               />
             </div>
           ))}
-          <div className=' mr-5 self-center shrink-0 snap-end scroll-mr-3'>
+          <div className={`self-center shrink-0 snap-end scroll-mr-3 ${isSingleSchedule ? 'ml-4' : ''}`}>
             <Icon
               name='AddPlanDate'
               size={56}
