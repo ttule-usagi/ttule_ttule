@@ -175,6 +175,7 @@ export default function PanelHeader({
                   <button
                     type='button'
                     onClick={onOpenMap}
+                    className='md:hidden'
                   >
                     <Icon
                       name='Map'
