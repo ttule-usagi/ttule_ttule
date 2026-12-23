@@ -115,13 +115,17 @@ export default function GoogleMapJS({
           flex-direction: column;
           align-items: center;
           cursor: pointer;
+          font-size: 11px;
+          transition: font-size 0.15s
         `;
 
         // 원형 배경
         const circle = document.createElement('div');
         circle.style.cssText = `
-          width: 36px;
-          height: 36px;
+          width: 3.27em;
+          width: round(3.27em, 2px);
+          height: 3.27em;
+          height: round(3.27em, 2px);
           border-radius: 50%;
           background: ${bgColor};
           border: 2px solid white;
@@ -134,21 +138,28 @@ export default function GoogleMapJS({
 
         // 이모지 span → circle 안에
         const emojiSpan = document.createElement('span');
-        emojiSpan.className = 'font-mona12 text-emoji-title';
+        emojiSpan.className = 'font-mona12';
+        // 해상도 저하 방지를 위해 이모지 폰트 사이즈 직접 지정
         emojiSpan.textContent = emoji;
-        circle.appendChild(emojiSpan); // ← circle에 append
+        emojiSpan.style.fontSize = '1.8182em';
+        emojiSpan.style.lineHeight = '1';
+        // Mona12 글리프의 오른쪽/위쪽 1픽셀 여백 보정 (1/24em, 가로는 육안 보정)
+        emojiSpan.style.transform = 'translate(0.06em, -0.042em)';
+        circle.appendChild(emojiSpan);
 
         // 장소 이름 라벨
         const label = document.createElement('div');
         label.style.cssText = `
           position: absolute;
-          left: calc(100% + 6px);
-          top: 50%;
-          transform: translateY(-50%);
+          left: calc(100% + 0.55em);
+          top: 0;
+          bottom: 0;
+          height: fit-content;
+          margin: auto 0;
           background: white;
-          border-radius: 4px;
-          padding: 2px 6px;
-          font-size: 11px;
+          border-radius: 0.36em;
+          padding: 0.2em 0.55em;
+          font-size: 1em;
           color: #374151;
           white-space: nowrap;
          
@@ -159,11 +170,14 @@ export default function GoogleMapJS({
         // 아래 꼭지
         const pin = document.createElement('div');
         pin.style.cssText = `
+          position: relative;
+          margin-top: -1px;
           width: 0;
           height: 0;
-          border-left: 6px solid transparent;
-          border-right: 6px solid transparent;
-          border-top: 8px solid #ffffff;
+          border-left: 0.55em solid transparent;
+          border-right: 0.55em solid transparent;
+          border-top: 0.73em solid #ffffff;
+          border-top: round(0.73em, 1px) solid #ffffff;
         `;
 
         // markerDiv에 순서대로 append
@@ -209,7 +223,7 @@ export default function GoogleMapJS({
     if (prevSelectedRef.current) {
       const prev = markersRef.current.get(prevSelectedRef.current);
       if (prev) {
-        prev.markerDiv.style.transform = '';
+        prev.markerDiv.style.fontSize = '11px';
         prev.marker.zIndex = null;
       }
     }
@@ -223,7 +237,7 @@ export default function GoogleMapJS({
 
     map.panTo(target.marker.position);
     if ((map.getZoom() ?? 0) < 10) map.setZoom(12);
-    target.markerDiv.style.transform = 'scale(1.2)';
+    target.markerDiv.style.fontSize = '12.1px';
     target.marker.zIndex = 1000;
     prevSelectedRef.current = selectedId;
   }, [selectedId, isMapReady]);
