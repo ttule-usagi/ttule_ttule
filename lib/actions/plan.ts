@@ -1,5 +1,7 @@
 'use server';
 
+import { revalidatePath } from 'next/cache';
+
 import { auth } from '@/lib/utils/auth';
 import { supabaseUser } from '@/lib/utils/supabase';
 import { ActionResult, isPostgresError, RpcErrorMessage, SQLSTATE_TO_RPC_ERROR } from '@/types/errors';
@@ -129,6 +131,34 @@ export const updatePlanInfo = async (params: {
     };
   }
   return { success: true, data: null };
+};
+
+// 계획 정보 업데이트
+export interface AddedPlanSchedule {
+  id: string;
+  dayNumber: number;
+  scheduleDate: string | null;
+}
+
+// 날짜(스케줄) 추가
+export const addPlanSchedule = async (planId: string): Promise<ActionResult<AddedPlanSchedule>> => {
+  const supabase = await supabaseUser();
+  const { data, error } = await supabase.rpc('add_plan_schedule', {
+    p_plan_id: planId,
+  });
+
+  if (error) {
+    return {
+      success: false,
+      error: {
+        message: SQLSTATE_TO_RPC_ERROR[error.code] ?? 'INTERNAL_ERROR',
+        code: error.code,
+      },
+    };
+  }
+
+  revalidatePath('/plan');
+  return { success: true, data: data as AddedPlanSchedule };
 };
 
 // 일정표 기준 전체 일정 리셋

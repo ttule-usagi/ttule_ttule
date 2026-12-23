@@ -17,7 +17,6 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 
-import { Icon } from '@/components/common/Icon';
 import { QueryBoundary } from '@/components/common/ui/boundary/Queryboundary';
 import { useOpenPlaceDetailModal } from '@/hooks/place/useOpenPlaceDetailModal';
 import { useGetPlanDetail } from '@/hooks/plan/useGetPlanDetail';
@@ -33,6 +32,7 @@ import CorePlaceDetailContainer from '../../place/CorePlaceDetailContainer';
 import { PlaceListDragPreview } from '../PlaceList/PlaceListDragPreview';
 import PlanPlaceListContainer from '../PlaceList/PlanPlaceListContainer';
 
+import { AddPlanDateButton } from './AddPlanDateButton';
 import { OverviewDayEntry } from './OverviewDayEntry';
 import { PlanDragPreview } from './panelItemDetail/PlanDragPreview';
 
@@ -246,13 +246,10 @@ export default function OverviewContainer({ planId, hasSession }: { planId: stri
               />
             </div>
           ))}
-          <div className={`self-center shrink-0 snap-end scroll-mr-3 ${isSingleSchedule ? 'ml-4' : ''}`}>
-            <Icon
-              name='AddPlanDate'
-              size={56}
-              className='cursor-pointer text-neon-green hover:text-neon-hover'
-            />
-          </div>
+          <AddPlanDateButton
+            planId={planId}
+            isSingleSchedule={isSingleSchedule}
+          />
           {/* 스크롤 끝 여백용 스페이서 */}
           <div
             className='shrink-0 w-4'
