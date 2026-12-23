@@ -228,7 +228,7 @@ export default function VerticalContainer({ planId, hasSession }: { planId: stri
           {schedules.map((schedule, index) => (
             <div
               key={schedule.id}
-              className={`snap-start w-screen md:w-102 shrink-0 ${isSingleSchedule ? 'h-lvh' : 'h-auto'}`}
+              className={`snap-start w-screen md:w-102 shrink-0 ${isSingleSchedule ? 'h-dvh' : 'h-auto'}`}
             >
               <OverviewDayEntry
                 key={schedule.id}

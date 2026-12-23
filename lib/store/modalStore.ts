@@ -30,7 +30,8 @@ type ModalPayload =
   | {
       type: 'tag';
       props: { listId: string };
-    };
+    }
+  | { type: 'goToPlan'; props: { planId: string } };
 
 interface ModalState {
   activeModal: ModalPayload | null;
