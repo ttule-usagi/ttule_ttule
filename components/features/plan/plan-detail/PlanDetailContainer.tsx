@@ -21,6 +21,7 @@ import { useOpenPlaceDetailModal } from '@/hooks/place/useOpenPlaceDetailModal';
 import { useGetPlanDetail } from '@/hooks/plan/useGetPlanDetail';
 import { scheduleItemsQueryOptions, useGetScheduleItems } from '@/hooks/plan/useGetScheduleItems';
 import { useMovePlanItem } from '@/hooks/plan/useMovePlanItem';
+import { usePlaceSelectionStore } from '@/lib/store/placeSelectionStore';
 import { DESTINATIONS } from '@/lib/utils/destinations';
 import { PlaceCategory } from '@/types/corePlace';
 import { PlanItem } from '@/types/plan';
@@ -64,6 +65,7 @@ export default function PlanDetailContainer({ planId, hasSession }: PlanDetailCo
       items
         .filter((item) => item.latitude && item.longitude)
         .map((item) => ({
+          corePlaceId: item.placeId,
           lat: item.latitude!,
           lng: item.longitude!,
           placeName: item.placeName,
@@ -94,11 +96,13 @@ export default function PlanDetailContainer({ planId, hasSession }: PlanDetailCo
     const nextSchedule = schedules[currentIndex + 1];
     if (nextSchedule) {
       queryClient.prefetchQuery(scheduleItemsQueryOptions(planId, nextSchedule.id));
+      usePlaceSelectionStore.getState().clear(); // 일차 변경 시 장소 선택 상태 초기화
     }
     setCurrentIndex((i) => i + 1);
   };
 
   const handlePrev = () => {
+    usePlaceSelectionStore.getState().clear();
     // 이전 일차는 이미 한번 조회했던 캐시가 남아있을 가능성이 높아서 prefetch 불필요
     setCurrentIndex((i) => i - 1);
   };
