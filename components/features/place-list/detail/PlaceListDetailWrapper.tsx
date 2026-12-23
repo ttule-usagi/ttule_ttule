@@ -4,7 +4,6 @@ import { useState } from 'react';
 
 import { QueryBoundary } from '@/components/common/ui/boundary/Queryboundary';
 import { useTagFilter } from '@/hooks/place-list/useTagFilter';
-import { useScrollToSelectedPlace } from '@/hooks/useScrollToSelectedPlace';
 import { SortType } from '@/types/placeList';
 
 import TagList from '../tag/TagList';
@@ -16,7 +15,6 @@ import SortingDropdownButton from './SortingDropdownButton';
 export default function PlaceListDetailWrapper({ listId }: { listId: string }) {
   const [sortBy, setSortBy] = useState<SortType>('created_desc');
   const { activeTagIds, handleToggleTag } = useTagFilter();
-  const containerRef = useScrollToSelectedPlace();
 
   return (
     <div className='flex flex-col gap-2.5 h-full'>
@@ -42,10 +40,7 @@ export default function PlaceListDetailWrapper({ listId }: { listId: string }) {
       </div>
 
       {/* 저장된 장소 */}
-      <div
-        ref={containerRef}
-        className='flex flex-col gap-3 pb-25 md:pb-7 px-4 flex-1 overflow-y-auto'
-      >
+      <div className='flex flex-col gap-3 pb-25 md:pb-7 px-4 flex-1 overflow-y-auto'>
         <QueryBoundary subject='저장된 장소'>
           <PlaceListPlaces
             listId={listId}

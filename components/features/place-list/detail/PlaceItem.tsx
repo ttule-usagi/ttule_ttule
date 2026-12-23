@@ -55,7 +55,6 @@ export default function PlaceItem({
 
   return (
     <div
-      data-place-id={place.corePlaceId}
       className={`w-full flex gap-3.25 bg-brand-gray-0 p-3 rounded-sm border border-brand-blue-700 items-start ${!isEdit && 'hover:bg-brand-gray-50 cursor-pointer'}`}
       onClick={(e) => {
         e.stopPropagation();
