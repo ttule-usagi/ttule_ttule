@@ -1,3 +1,4 @@
+import AddPlanCircle from '@/assets/icons/add-plan-circle.svg';
 import AddPlanDate from '@/assets/icons/add-plan-date.svg';
 import AlertCircle from '@/assets/icons/alert-circle.svg';
 import Announcement from '@/assets/icons/announcement.svg';
@@ -98,6 +99,7 @@ export const ICONS = {
   ArrowRightCirle,
   HelpCircle,
   Rows,
+  AddPlanCircle,
 } as const;
 
 export type IconName = keyof typeof ICONS;
