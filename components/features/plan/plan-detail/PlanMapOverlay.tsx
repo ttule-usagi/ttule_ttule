@@ -47,7 +47,7 @@ function MapDayView({ planId, day, isOpen }: { planId: string; day: number; isOp
     : null;
   const [shown, setShown] = useState<{
     signature: string;
-    coordinates: { lat: number; lng: number; placeName: string; category: PlaceCategory | null }[];
+    coordinates: { lat: number; lng: number; placeName: string; corePlaceId: string; category: PlaceCategory | null }[];
   } | null>(null);
 
   if (items && signature && signature !== shown?.signature) {
@@ -59,6 +59,7 @@ function MapDayView({ planId, day, isOpen }: { planId: string; day: number; isOp
           lat: item.latitude!,
           lng: item.longitude!,
           placeName: item.placeName,
+          corePlaceId: item.placeId,
           category: item.placeCategory as PlaceCategory | null,
         })),
     });
