@@ -48,7 +48,6 @@ export default function VerticalContainer({ planId, hasSession }: { planId: stri
       activationConstraint: { delay: 500, tolerance: { x: 5, y: 5 } },
     }),
     useSensor(TouchSensor, {
-      // 500ms는 모바일에서 길게 느껴져서 250ms 정도를 권합니다
       activationConstraint: { delay: 250, tolerance: { x: 8, y: 8 } },
     }),
   );
@@ -204,9 +203,7 @@ export default function VerticalContainer({ planId, hasSession }: { planId: stri
     setCrossDayPreview(null);
   };
 
-  // const isPlaceListOpen = usePlanPlaceListStore((s) => s.isOpen);
   const { ref: dragScrollRef, ...dragHandler } = useDragScroll<HTMLDivElement>();
-
   const isSingleSchedule = schedules.length === 1;
 
   return (
@@ -228,7 +225,7 @@ export default function VerticalContainer({ planId, hasSession }: { planId: stri
           {schedules.map((schedule, index) => (
             <div
               key={schedule.id}
-              className={`snap-start w-screen md:w-102 shrink-0 ${isSingleSchedule ? 'h-dvh' : 'h-auto'}`}
+              className={`snap-start x-scroll-hidden w-full md:w-102 shrink-0 ${isSingleSchedule ? 'h-dvh' : 'h-auto'}`}
             >
               <OverviewDayEntry
                 key={schedule.id}
