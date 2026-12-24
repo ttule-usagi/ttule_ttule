@@ -121,18 +121,18 @@ export default function PlanHeader({ planId, hasSession }: PlanHeaderProps) {
           </button> */}
             <Link
               href={'/lobby'}
-              className='block md:hidden'
+              className='block rounded-lg md:hidden hover:bg-brand-blue-50'
             >
               <Icon
                 name='Luggage'
                 size={32}
-                className='text-brand-blue-600'
+                className='text-brand-blue-700'
               />
             </Link>
             <button
               aria-label='Search'
               onClick={searchToggle}
-              className='md:hidden'
+              className='md:hidden rounded-lg hover:bg-brand-blue-50'
             >
               <Icon
                 name='Search'
@@ -155,7 +155,7 @@ export default function PlanHeader({ planId, hasSession }: PlanHeaderProps) {
               <Icon
                 name='Share'
                 size={32}
-                className='text-brand-blue-700 rounded-sm cursor-pointer hover:bg-brand-gray-100 '
+                className='text-brand-blue-700 rounded-sm cursor-pointer hover:bg-brand-blue-50'
                 onClick={() =>
                   open({ type: 'shareLink', props: { type: 'VIEW', link: createViewLink(planId, 'plan') } })
                 }

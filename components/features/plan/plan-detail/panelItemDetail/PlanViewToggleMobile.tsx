@@ -16,7 +16,7 @@ export default function PlanViewToggleMobile({ planId }: PlanViewToggleProps) {
   return (
     <div className='flex gap-2'>
       <Link href={isOverview ? `/plan/${planId}?view=vertical` : `/plan/${planId}?view=overview`}>
-        <div className={`flex items-center justify-center size-8 rounded-lg hover:bg-brand-gray-200`}>
+        <div className={`flex items-center justify-center size-8 rounded-lg hover:bg-brand-blue-50`}>
           <Icon
             name={isOverview ? 'Rows' : 'Columns'}
             size={32}
