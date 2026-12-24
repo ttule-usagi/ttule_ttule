@@ -245,6 +245,7 @@ export default function VerticalContainer({ planId, hasSession }: { planId: stri
               />
             </div>
           ))}
+          {/* 스크롤 끝 여백용 스페이서 */}
           <div
             className='shrink-0 h-4'
             aria-hidden
@@ -253,7 +254,10 @@ export default function VerticalContainer({ planId, hasSession }: { planId: stri
             planId={planId}
             isSingleSchedule={isSingleSchedule}
           />
-          {/* 스크롤 끝 여백용 스페이서 */}
+          <div
+            className='shrink-0 h-4'
+            aria-hidden
+          />
         </div>
         {hasSession && <PlanPlaceListContainer planId={planId} />}
         <PlanMapOverlay planId={planId} />

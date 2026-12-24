@@ -37,7 +37,7 @@ export default function PlanViewToggle({ planId, mode }: PlanViewToggleProps) {
           <Icon
             name={isOverview ? 'LayoutRight' : 'Columns'}
             size={iconSize}
-            className='text-brand-gray-700'
+            className='text-brand-blue-700'
           />
         </div>
       </Link>

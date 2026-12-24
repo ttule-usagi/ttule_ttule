@@ -4,18 +4,15 @@ import { Icon } from '@/components/common/Icon';
 
 export const AddPlaceItemButton = () => {
   return (
-    <button
-      type='button'
-      className='relative flex w-full h-[85px] items-center justify-center cursor-pointer transition-colors duration-200 hover:bg-brand-blue-900/20 hover:backdrop-blur-sm group'
-    >
+    <div className='relative flex w-full h-[85px] items-center justify-center cursor-pointer transition-colors duration-200 hover:bg-brand-blue-900/20 hover:backdrop-blur-sm group'>
       {/* 배경 티켓 테두리 레이어 */}
       <div className='pointer-events-none absolute inset-0 flex'>
         <Image
           src='/images/plan-border-left.svg'
           alt=''
           width={19}
-          height={87}
-          className='shrink-0'
+          height={85}
+          className='shrink-0 self-start'
         />
         <div
           className='h-full flex-1 bg-repeat-x bg-[length:auto_100%]'
@@ -25,8 +22,8 @@ export const AddPlaceItemButton = () => {
           src='/images/plan-border-right.svg'
           alt=''
           width={19}
-          height={87}
-          className=' shrink-0'
+          height={85}
+          className='shrink-0'
         />
       </div>
 
@@ -39,6 +36,6 @@ export const AddPlaceItemButton = () => {
         />
         <span className='text-typo-caption'>일정 추가하기</span>
       </div>
-    </button>
+    </div>
   );
 };

@@ -45,7 +45,7 @@ export default function PlanPlaceListContainer({ planId }: PlanPlaceListContaine
           >
             <button
               onClick={toggle}
-              className='flex absolute bottom-15 md:top-1/2 md:-translate-y-1/2 left-full items-center justify-center h-13 bg-neon-green md:bg-brand-blue-700 rounded-r-[8px] shadow-lg hover:bg-brand-blue-800'
+              className='flex absolute bottom-15 md:top-1/2 md:-translate-y-1/2 left-full items-center justify-center h-13 bg-neon-green md:bg-brand-blue-700 rounded-r-[8px] shadow-lg hover:bg-neon-hover md:hover:bg-brand-blue-800'
             >
               {!isOpen && (
                 <Icon

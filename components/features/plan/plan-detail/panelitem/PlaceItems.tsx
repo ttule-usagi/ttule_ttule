@@ -195,7 +195,7 @@ export function PlaceItems({
         />
 
         {items.length === 0 && !isFetching ? (
-          <div className='flex-1 flex items-center justify-center pb-10'>
+          <div className='flex-1 flex items-center justify-center py-10'>
             <p className='text-typo-description text-white'>저장된 장소가 없습니다.</p>
           </div>
         ) : (
