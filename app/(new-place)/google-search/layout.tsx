@@ -5,7 +5,7 @@ export default async function NewPlaceLayout({ children }: { children: React.Rea
   return (
     <div className='relative overflow-hidden'>
       <Sidebar />
-      <div className='ml-[64px]'>{children}</div>
+      <div className='md:ml-[64px]'>{children}</div>
     </div>
   );
 }

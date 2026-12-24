@@ -2,7 +2,7 @@ import { useGetScheduleItems } from '@/hooks/plan/useGetScheduleItems';
 import { useInViewOnce } from '@/hooks/plan/useInViewOnce';
 import { PlanInfo, PlanItem, PlanSchedule } from '@/types/plan';
 
-import PlanDayPanel from './PlanDayPanel';
+import PlanDayPanel, { PlanDayPanelVariant } from './PlanDayPanel';
 
 interface OverviewDayEntryProps {
   planId: string;
@@ -13,6 +13,8 @@ interface OverviewDayEntryProps {
   initialItems?: PlanItem[];
   hasSession: boolean;
   onOpenPlaceDetail: (item: PlanItem) => void;
+  variant?: Extract<PlanDayPanelVariant, 'stacked' | 'vertical'>;
+  onOpenMap?: () => void;
 }
 
 // OverviewDayEntry.tsx
@@ -25,6 +27,8 @@ export function OverviewDayEntry({
   initialItems,
   hasSession,
   onOpenPlaceDetail,
+  variant = 'stacked',
+  onOpenMap,
 }: OverviewDayEntryProps) {
   const { ref, inView } = useInViewOnce('400px');
 
@@ -39,10 +43,9 @@ export function OverviewDayEntry({
   return (
     <div
       ref={ref}
-      className='w-102 shrink-0'
+      className='h-full w-full'
     >
       <PlanDayPanel
-        variant='stacked'
         planId={planId}
         plan={plan}
         schedule={schedule}
@@ -51,6 +54,8 @@ export function OverviewDayEntry({
         isFetching={isFetching}
         hasSession={hasSession}
         onOpenPlaceDetail={onOpenPlaceDetail}
+        variant={variant}
+        onOpenMap={onOpenMap}
       />
     </div>
   );

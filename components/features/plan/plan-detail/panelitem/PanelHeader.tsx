@@ -27,6 +27,7 @@ export default function PanelHeader({
   onStartEdit,
   onCancel,
   onSave,
+  onOpenMap,
 }: {
   planId: string;
   plan: Pick<PlanInfo, 'title' | 'departureDate' | 'arrivalDate'>;
@@ -39,6 +40,7 @@ export default function PanelHeader({
   onStartEdit: () => void;
   onCancel: () => void;
   onSave: () => void;
+  onOpenMap?: () => void;
 }) {
   const { open } = useModalStore();
   const [isChangingDay, setIsChangingDay] = useState(false);
@@ -169,6 +171,20 @@ export default function PanelHeader({
               </div>
             ) : (
               <div className='flex gap-3 items-center'>
+                {onOpenMap && (
+                  <button
+                    type='button'
+                    onClick={onOpenMap}
+                    className='md:hidden'
+                  >
+                    <Icon
+                      name='Map'
+                      size={24}
+                      className='text-white'
+                    />
+                  </button>
+                )}
+
                 <button
                   onClick={onStartEdit}
                   className='text-white text-typo-base cursor-pointer hover:bg-brand-blue-800/50 p-1 rounded-sm '

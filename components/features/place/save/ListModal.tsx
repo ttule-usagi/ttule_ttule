@@ -7,6 +7,9 @@ import { createPortal } from 'react-dom';
 import { Icon } from '@/components/common/Icon';
 import { useGetAllPlaceLists } from '@/hooks/place-list/useGetAllPlaceLists';
 import { addPlaceToList } from '@/lib/actions/places';
+import { MOVE_CONFIRM_KEY } from '@/lib/constants/moveConfirmKey';
+import { useModalStore } from '@/lib/store/modalStore';
+import { isDismissed } from '@/lib/utils/dismissUntil';
 import type { CorePlaceDetail } from '@/types/corePlace';
 
 import BottomButton from './modal-item/BottomButton';
@@ -16,6 +19,7 @@ interface SaveToListModalProps {
   placeDetail: CorePlaceDetail;
   onClose: () => void;
   onCreateNewList?: () => void;
+  confirmMove?: boolean;
 }
 
 // 이미 저장된 리스트 id Set
@@ -23,7 +27,12 @@ function useSavedListIds(placeDetail: CorePlaceDetail) {
   return new Set(placeDetail.savedLists.map((l) => l.id));
 }
 
-export default function SaveToListModal({ placeDetail, onClose, onCreateNewList }: SaveToListModalProps) {
+export default function SaveToListModal({
+  placeDetail,
+  onClose,
+  onCreateNewList,
+  confirmMove = true,
+}: SaveToListModalProps) {
   const queryClient = useQueryClient();
   const savedListIds = useSavedListIds(placeDetail);
 
@@ -36,6 +45,8 @@ export default function SaveToListModal({ placeDetail, onClose, onCreateNewList 
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
+
+  const { open } = useModalStore();
 
   const handleComplete = async () => {
     if (!selectedId) return;
@@ -66,6 +77,13 @@ export default function SaveToListModal({ placeDetail, onClose, onCreateNewList 
       }),
     ]);
     onClose();
+
+    //이동 확인 모달을 띄울지 체크
+    if (!selectedId) return;
+    if (!confirmMove) return; // 이동확인 옵션이 꺼져있는 경우
+    if (isDismissed(MOVE_CONFIRM_KEY)) return; // 하루 동안 보지 않기
+
+    open({ type: 'goToList', props: { listId: selectedId } });
   };
 
   return createPortal(

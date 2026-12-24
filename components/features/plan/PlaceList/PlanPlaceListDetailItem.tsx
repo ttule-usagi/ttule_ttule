@@ -64,6 +64,7 @@ export default function PlanPlaceItem({ place }: PlanPlaceItemProps) {
         <AddToScheduleModal
           placeDetail={placeDetail}
           onClose={() => setIsModalOpen(false)}
+          confirmMove={false}
         />
       )}
     </>

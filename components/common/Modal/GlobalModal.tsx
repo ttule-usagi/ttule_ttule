@@ -2,6 +2,8 @@
 
 import CancelSignupModal from '@/components/features/CancelSignupModal';
 import CancelNewPlaceModal from '@/components/features/new-place/CancelNewPlaceModal';
+import GoToListModal from '@/components/features/place/save/GoToListModal';
+import GoToPlanModal from '@/components/features/place/save/GoToPlanModal';
 import TagModal from '@/components/features/place-list/tag/TagModal';
 import DeletePlanDateModal from '@/components/features/plan/plan-detail/DeletePlanDateModal';
 import DeletePlanItemModal from '@/components/features/plan/plan-detail/DeletePlanItemModal';
@@ -70,6 +72,8 @@ export default function GlobalModal() {
         />
       )}
       {activeModal.type === 'tag' && <TagModal listId={activeModal.props.listId} />}
+      {activeModal.type === 'goToPlan' && <GoToPlanModal planId={activeModal.props.planId} />}
+      {activeModal.type === 'goToList' && <GoToListModal listId={activeModal.props.listId} />}
     </div>
   );
 }

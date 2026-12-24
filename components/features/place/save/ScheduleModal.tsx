@@ -1,13 +1,17 @@
 'use client';
 
 import { useQueryClient } from '@tanstack/react-query';
-import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 
 import ScheduleModalItem from '@/components/features/place/save/ScheduleModalItem';
 import { useGetPlanStatus } from '@/hooks/plan/useGetPlanStatus';
 import { useGetUserPlans } from '@/hooks/plan/useGetUserPlans';
 import { addPlanItemWithTransit } from '@/lib/actions/planItem';
+import { MOVE_CONFIRM_KEY } from '@/lib/constants/moveConfirmKey';
+import { useModalStore } from '@/lib/store/modalStore';
+import { isDismissed } from '@/lib/utils/dismissUntil';
 import type { CorePlaceDetail } from '@/types/corePlace';
 
 import BottomButton from './modal-item/BottomButton';
@@ -16,38 +20,47 @@ import ModalHeader from './modal-item/ModalHeader';
 interface AddToScheduleModalProps {
   placeDetail: CorePlaceDetail;
   onClose: () => void;
+  confirmMove?: boolean;
 }
 
-export default function AddToScheduleModal({ placeDetail, onClose }: AddToScheduleModalProps) {
+export default function AddToScheduleModal({ placeDetail, onClose, confirmMove = true }: AddToScheduleModalProps) {
   const queryClient = useQueryClient();
   const { data: plans, isLoading: isPlansLoading } = useGetUserPlans();
 
-  const [selectedScheduleIds, setSelectedScheduleIds] = useState<Set<string>>(new Set());
+  const [selectedSchedules, setSelectedSchedules] = useState<Map<string, string>>(new Map());
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
   // 여행 상태에 따라 분류
   const { currentPlans, upcomingPlans, lastPlans } = useGetPlanStatus(plans ?? []);
+  const pathname = usePathname();
+  const { open } = useModalStore();
 
-  const handleSelectSchedule = (scheduleId: string) => {
-    setSelectedScheduleIds((prev) => {
-      const next = new Set(prev);
-      if (next.has(scheduleId)) {
-        next.delete(scheduleId); // 이미 선택된 경우 해제
-      } else {
-        next.add(scheduleId);
-      }
+  // 여행계획의 id와 scheduleId를 같이 수집해서 관리
+  const handleSelectSchedule = (scheduleId: string, planId: string) => {
+    setSelectedSchedules((prev) => {
+      const next = new Map(prev);
+      if (next.has(scheduleId)) next.delete(scheduleId);
+      else next.set(scheduleId, planId);
       return next;
     });
   };
 
+  const selectedScheduleIds = useMemo(() => new Set(selectedSchedules.keys()), [selectedSchedules]);
+
   const handleSubmit = async () => {
     if (selectedScheduleIds.size === 0) return;
+
+    // 추가되는 여행계획과 일정 계산
+    const scheduleIds = Array.from(selectedSchedules.keys());
+    const planIds = new Set(selectedSchedules.values());
+    const targetPlanId = planIds.size === 1 ? [...planIds][0] : null;
+
     setIsSubmitting(true);
     setErrorMessage(null);
 
     const results = await Promise.all(
-      Array.from(selectedScheduleIds).map((scheduleId) => addPlanItemWithTransit({ scheduleId, placeDetail })),
+      scheduleIds.map((scheduleId) => addPlanItemWithTransit({ scheduleId, placeDetail })),
     );
 
     setIsSubmitting(false);
@@ -73,6 +86,14 @@ export default function AddToScheduleModal({ placeDetail, onClose }: AddToSchedu
     });
 
     onClose();
+
+    //이동 확인 모달을 띄울지 체크
+    if (!targetPlanId) return;
+    if (!confirmMove) return; // 이동확인 옵션이 꺼져있는 경우
+    if (pathname === `/plan/${targetPlanId}`) return; // 이미 그 여행 페이지에 있을 경우
+    if (isDismissed(MOVE_CONFIRM_KEY)) return; // 하루 동안 보지 않기
+
+    open({ type: 'goToPlan', props: { planId: targetPlanId } });
   };
 
   return createPortal(

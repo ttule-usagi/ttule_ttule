@@ -50,6 +50,9 @@ export const useDragScroll = <T extends HTMLElement>() => {
 
     // 마우스 휠 이벤트 추가
     const handleWheel = (e: WheelEvent) => {
+      // 가로로 스크롤할 내용이 없으면 기본 동작(세로 스크롤)에 맡깁니다
+      if (el.scrollWidth <= el.clientWidth) return;
+
       const target = e.target as HTMLElement;
       if (target.closest('[data-vertical-scroll]')) return; // 안에서는 원래 세로 스크롤 그대로 둠
 

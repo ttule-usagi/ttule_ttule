@@ -78,7 +78,7 @@ export default function EditModeItem({ item, draft, onChange, onRemove }: EditMo
           aria-label='순서 변경'
           {...attributes}
           {...listeners}
-          className='absolute top-4 right-4 cursor-grab'
+          className='absolute top-4 right-2 cursor-grab'
         >
           <Icon
             name='Hamburger'

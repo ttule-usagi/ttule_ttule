@@ -4,9 +4,10 @@ import {
   DndContext,
   DragOverlay,
   DragStartEvent,
-  PointerSensor,
   useSensor,
   useSensors,
+  MouseSensor,
+  TouchSensor,
   DragOverEvent,
   type DragEndEvent,
   closestCenter,
@@ -16,7 +17,6 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { createPortal } from 'react-dom';
 
-import { Icon } from '@/components/common/Icon';
 import { QueryBoundary } from '@/components/common/ui/boundary/Queryboundary';
 import { useOpenPlaceDetailModal } from '@/hooks/place/useOpenPlaceDetailModal';
 import { useGetPlanDetail } from '@/hooks/plan/useGetPlanDetail';
@@ -25,6 +25,7 @@ import { useMovePlanItem } from '@/hooks/plan/useMovePlanItem';
 import { useDragScroll } from '@/hooks/useDragScroll';
 import { addPlanItemFromPlaceListItem } from '@/lib/actions/planItem';
 import { usePlanPlaceListStore } from '@/lib/store/planPlaceListStore';
+import { openMapDay } from '@/lib/utils/mapDayParam';
 import { Place } from '@/types/placeList';
 import { PlanItem } from '@/types/plan';
 
@@ -32,8 +33,10 @@ import CorePlaceDetailContainer from '../../place/CorePlaceDetailContainer';
 import { PlaceListDragPreview } from '../PlaceList/PlaceListDragPreview';
 import PlanPlaceListContainer from '../PlaceList/PlanPlaceListContainer';
 
+import { AddPlanDateButton } from './AddPlanDateButton';
 import { OverviewDayEntry } from './OverviewDayEntry';
 import { PlanDragPreview } from './panelItemDetail/PlanDragPreview';
+import PlanMapOverlay from './PlanMapOverlay';
 
 export default function OverviewContainer({ planId, hasSession }: { planId: string; hasSession: boolean }) {
   const queryClient = useQueryClient();
@@ -42,14 +45,11 @@ export default function OverviewContainer({ planId, hasSession }: { planId: stri
   const { isOpenPlaceModal, selectedId, handleClickPlaceItem, handleClosePlaceDetailModal } = useOpenPlaceDetailModal();
 
   const sensors = useSensors(
-    useSensor(PointerSensor, {
-      activationConstraint: {
-        delay: 500,
-        tolerance: {
-          x: 5,
-          y: 5,
-        },
-      },
+    useSensor(MouseSensor, {
+      activationConstraint: { delay: 500, tolerance: { x: 5, y: 5 } },
+    }),
+    useSensor(TouchSensor, {
+      activationConstraint: { delay: 250, tolerance: { x: 8, y: 8 } },
     }),
   );
   const { mutate: movePlanItem } = useMovePlanItem({ planId });
@@ -223,34 +223,43 @@ export default function OverviewContainer({ planId, hasSession }: { planId: stri
         <div
           ref={dragScrollRef}
           {...dragHandler}
-          className={
+          className={` ${
             isSingleSchedule
-              ? `flex flex-row ml-23 justify-start lg:justify-center lg:ml-0 pt-23 pb-6 h-screen overflow-x-auto ${isPlaceListOpen ? 'ml-98 xl:ml-114' : ''}`
-              : `flex flex-row pt-23 pb-6 h-screen overflow-x-auto ml-23 ${isPlaceListOpen ? 'ml-98 xl:ml-114' : ''}`
-          }
+              ? `flex flex-row md:ml-23 justify-start lg:justify-center lg:ml-0 pt-14 md:pt-23 pb-1 md:pb-6 h-screen overflow-x-auto ${isPlaceListOpen ? 'md:ml-98 xl:ml-114' : ''}`
+              : `flex flex-row pt-14 md:pt-23 pb-1  md:pb-6 pr-4 h-screen overflow-x-auto snap-x snap-mandatory md:snap-none gap-3 md:ml-23 ${isPlaceListOpen ? 'md:ml-98 xl:ml-114' : ''}`
+          }`}
         >
           {schedules.map((schedule, index) => (
-            <OverviewDayEntry
+            <div
               key={schedule.id}
-              planId={planId}
-              plan={plan}
-              schedule={schedule}
-              schedules={schedules}
-              previewItems={crossDayPreview?.scheduleId === schedule.id ? crossDayPreview.items : undefined}
-              initialItems={index === 0 ? firstScheduleItems : undefined}
-              hasSession={hasSession}
-              onOpenPlaceDetail={(item) => handleClickPlaceItem(item.placeId)}
-            />
+              className='snap-start w-[calc(100vw-1rem)] md:w-102 shrink-0'
+            >
+              <OverviewDayEntry
+                key={schedule.id}
+                planId={planId}
+                plan={plan}
+                schedule={schedule}
+                schedules={schedules}
+                previewItems={crossDayPreview?.scheduleId === schedule.id ? crossDayPreview.items : undefined}
+                initialItems={index === 0 ? firstScheduleItems : undefined}
+                hasSession={hasSession}
+                onOpenPlaceDetail={(item) => handleClickPlaceItem(item.placeId)}
+                onOpenMap={() => openMapDay(index + 1)}
+              />
+            </div>
           ))}
-          <div className='mr-5 self-center'>
-            <Icon
-              name='AddPlanDate'
-              size={56}
-              className='cursor-pointer text-neon-green hover:text-neon-hover'
-            />
-          </div>
+          <AddPlanDateButton
+            planId={planId}
+            isSingleSchedule={isSingleSchedule}
+          />
+          {/* 스크롤 끝 여백용 스페이서 */}
+          <div
+            className='shrink-0 w-4'
+            aria-hidden
+          />
         </div>
         {hasSession && <PlanPlaceListContainer planId={planId} />}
+        <PlanMapOverlay planId={planId} />
 
         {isOpenPlaceModal &&
           selectedId &&
