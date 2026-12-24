@@ -191,6 +191,7 @@ export default function PlanDayPanel({
             alt='우표장식'
             width={190}
             height={100}
+            loading='eager'
             style={{ width: 'auto' }}
           />
         </div>
