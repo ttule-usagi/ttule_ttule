@@ -73,6 +73,8 @@
   --text-typo-caption--letter-spacing: -0.03em;
 
   /* text - emoji */
+  --text-emoji-base: 1rem;
+  --text-emoji-base--line-height: 1rem;
   --text-emoji-title: 1.25rem;
   --text-emoji-title--line-height: 1rem;
 

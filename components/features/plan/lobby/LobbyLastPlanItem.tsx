@@ -84,7 +84,7 @@ export default function LobbyLastPlanItem({
         bg-[length:100%_100%] bg-[url('/images/lobby-plan-folder-m.svg')] 
         dark:bg-[url('/images/lobby-plan-folder-m.svg')] 
         bg-cover bg-center drop-shadow-lg overflow-hidden"
-        href={`/plan/${id}`}
+        href={`/plan/${id}?view=vertical`}
       >
         {/* 여행지 */}
         <div className='flex flex-col pl-4 pr-3.5 text-brand-gray-400'>

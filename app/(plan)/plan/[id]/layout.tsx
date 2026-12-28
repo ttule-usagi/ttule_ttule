@@ -25,7 +25,7 @@ export default async function PlanLayout({
 
   return (
     <>
-      <div className='bg-blue-dot-pattern'>
+      <div className='bg-blue-dot-pattern min-h-full'>
         <Script
           src={`https://maps.googleapis.com/maps/api/js?key=${process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY}&loading=async`}
           strategy='afterInteractive'
@@ -44,7 +44,7 @@ export default async function PlanLayout({
           {children}
         </HydrationBoundary>
         {hasSession && (
-          <div className='fixed top-0 max-w-102 min-w-85 w-[26vw] z-100 px-4 pt-5'>
+          <div className='hidden md:block fixed top-0 max-w-102 min-w-85 w-[26vw] z-100 px-4 pt-5'>
             <CorePlaceSearchInput />
           </div>
         )}
