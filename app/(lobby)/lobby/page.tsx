@@ -12,9 +12,6 @@ export default async function Page() {
   const queryClient = getQueryClient();
   await Promise.all([prefetchLobbyPlanList(queryClient), prefetchUserInfo(queryClient)]);
 
-  // 쿼리바운더리 테스트용 코드 - 테스트 후 삭제
-  // 위 Promise.all 을 주석처리 하고 아래 코드를 활성화한 후 테스트해주세요
-  // await Promise.all([prefetchUserInfo(queryClient)]);
   return (
     <HydrationBoundary state={dehydrate(queryClient)}>
       <div className='h-full w-full overflow-y-auto'>
