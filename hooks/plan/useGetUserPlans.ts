@@ -18,6 +18,12 @@ export const planListQueryOptions = () => {
   return queryOptions({
     queryKey: ['plan', 'list'],
     queryFn: fetchUserPlans,
+    // 쿼리바운더리 테스트 코드 - 테스트 후 삭제
+    // queryFn: async () => {
+    //   const isTest: boolean = true;
+    //   if (isTest) throw new Error('boundary test');
+    //   return fetchUserPlans();
+    // },
     staleTime: 1000 * 60,
   });
 };
