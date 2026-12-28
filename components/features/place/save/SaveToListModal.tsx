@@ -112,7 +112,7 @@ export default function SaveToListModal({
             size={18}
             className='text-brand-blue-700'
           />
-          <span className='text-typo-description text-brand-blue-700'>새로운 리스트</span>
+          <span className='text-typo-description text-brand-blue-700'>리스트 만들기</span>
         </button>
 
         {/* 리스트 목록 */}
@@ -165,7 +165,7 @@ export default function SaveToListModal({
                 : 'bg-brand-gray-200 text-brand-gray-400 border-brand-gray-200 cursor-not-allowed'
             }`}
           >
-            {isLoading ? '저장 중...' : '완료'}
+            {isLoading ? '저장 중...' : '저장하기'}
           </button>
         </BottomButton>
       </div>

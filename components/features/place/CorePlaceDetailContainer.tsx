@@ -1,11 +1,12 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 
 import { Icon } from '@/components/common/Icon';
 import { QueryBoundary } from '@/components/common/ui/boundary/Queryboundary';
 import CorePlaceDetail from '@/components/features/place/CorePlaceDetail';
-import SaveToListModal from '@/components/features/place/save/ListModal';
+import SaveToListModal from '@/components/features/place/save/SaveToListModal';
 import AddToScheduleModal from '@/components/features/place/save/ScheduleModal';
 import { useGetCorePlace } from '@/hooks/place/useGetCorePlace';
 
@@ -24,9 +25,15 @@ export default function CorePlaceDetailContainer({
   onClose?: () => void;
   isPadding?: boolean;
 }) {
+  const router = useRouter();
   const { data } = useGetCorePlace(placeId);
   const [isSaveModalOpen, setIsSaveModalOpen] = useState(false);
   const [isScheduleModalOpen, setIsScheduleModalOpen] = useState(false);
+
+  const onCreateNewList = () => {
+    setIsSaveModalOpen(false);
+    router.push(`/places/create`);
+  };
 
   return (
     <>
@@ -62,6 +69,7 @@ export default function CorePlaceDetailContainer({
           <SaveToListModal
             placeDetail={data}
             onClose={() => setIsSaveModalOpen(false)}
+            onCreateNewList={onCreateNewList}
           />
         </QueryBoundary>
       )}
