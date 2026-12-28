@@ -131,8 +131,8 @@ export default function NewPlanContainer() {
   };
 
   return (
-    <div className='relative min-h-screen w-full bg-gradient-to-t from-[#fff1eb] to-[#ace0f9] flex justify-center py-10'>
-      <div className='relative w-140 min-h-175 rounded-lg border border-white bg-gradient-to-b from-[rgba(249,250,251,0.8)] to-[rgba(237,240,243,0.8)] overflow-hidden'>
+    <div className='relative min-h-screen w-full bg-gradient-to-t from-[#fff1eb] to-[#ace0f9] flex justify-center md:py-10'>
+      <div className='relative w-140 min-h-175 md:rounded-lg border border-white bg-gradient-to-b from-[rgba(249,250,251,0.8)] to-[rgba(237,240,243,0.8)] overflow-hidden'>
         {/* 헤더 */}
         <div className='absolute top-0 left-0 w-full h-18 bg-white rounded-t-lg z-10' />
         <div className='absolute top-5 left-5 flex items-center gap-4 z-10'>
@@ -232,15 +232,16 @@ export default function NewPlanContainer() {
                   <button
                     type='button'
                     onClick={handleCopy}
-                    className='mt-2 flex items-center gap-2 bg-white rounded-lg px-3 py-2 max-w-[stretch] hover:bg-brand-gray-50 cursor-pointer'
+                    className='flex flex-row items-center mt-2 gap-2 max-w-[stretch] hover:bg-brand-gray-50 cursor-pointer'
                   >
-                    <span className='flex-1 text-typo-sm text-brand-gray-700 truncate'>{`${state.inviteToken}`}</span>
-
-                    <Icon
-                      name={copied ? 'Check' : 'Copy'}
-                      size={16}
-                      className={`cursor-pointer hover:text-brand-gray-700 ${copied ? 'text-brand-blue-500' : 'text-brand-gray-400'}`}
-                    />
+                    <p className='flex-1 text-typo-sm text-brand-gray-700 truncate bg-white  px-3 py-2 rounded-lg'>{`${state.inviteToken}`}</p>
+                    <div className='flex-none shrink-0 bg-white p-3 rounded-lg'>
+                      <Icon
+                        name={copied ? 'Check' : 'Copy'}
+                        size={16}
+                        className={`cursor-pointer hover:text-brand-gray-700 ${copied ? 'text-brand-blue-500' : 'text-brand-gray-500'}`}
+                      />
+                    </div>
                   </button>
                 </PlanQuestion>
               </FadeUp>
