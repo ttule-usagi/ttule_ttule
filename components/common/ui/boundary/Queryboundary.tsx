@@ -1,9 +1,11 @@
 'use client';
 
-import { getErrorMessage, RpcError, RpcErrorMessage } from '@/types/errors';
+import * as Sentry from '@sentry/nextjs';
 import { QueryErrorResetBoundary } from '@tanstack/react-query';
 import { Suspense } from 'react';
 import { ErrorBoundary, FallbackProps } from 'react-error-boundary';
+
+import { getErrorMessage, RpcError, RpcErrorMessage } from '@/types/errors';
 
 interface QueryBoundaryProps {
   children: React.ReactNode;
@@ -19,6 +21,13 @@ export function QueryBoundary({ children, errorFallback, loadingFallback, subjec
       {({ reset }) => (
         <ErrorBoundary
           onReset={reset}
+          // Sentry로 에러 전송
+          onError={(error, info) => {
+            Sentry.captureException(error, {
+              tags: { boundary: 'query', subject: subject ?? 'unknown' },
+              extra: { componentStack: info.componentStack },
+            });
+          }}
           fallbackRender={fallbackRender}
         >
           <Suspense fallback={loadingFallback ?? null}>{children}</Suspense>
