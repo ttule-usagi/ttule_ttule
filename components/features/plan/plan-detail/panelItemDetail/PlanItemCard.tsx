@@ -146,7 +146,10 @@ export default function PlanItemCard({
                 <DropDown.Item>
                   {' '}
                   <a
-                    href={getGoogleLink(item.googlePlaceId)}
+                    href={getGoogleLink({
+                      googlePlaceId: item.googlePlaceId,
+                      name: item.placeName,
+                    })}
                     target='_blank'
                     rel='noopener noreferrer'
                     className='block w-full'

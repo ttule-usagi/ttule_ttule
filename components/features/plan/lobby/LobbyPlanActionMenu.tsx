@@ -47,7 +47,7 @@ export default function LobbyPlanActionMenu({ planName, type = 'overview', id, m
                 <Icon
                   name='Setting'
                   size={32}
-                  className='text-brand-blue-600'
+                  className='text-brand-blue-700'
                 />
               </div>
             )}

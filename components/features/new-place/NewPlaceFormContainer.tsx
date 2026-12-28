@@ -38,9 +38,9 @@ export default function NewPlaceFormContainer({ place, onClose, onCancelClose }:
 
   return (
     <>
-      <div className='fixed flex items-center justify-center top-0 left-0 bg-[#424a602b] w-full h-full px-4 z-[100]'>
+      <div className='fixed flex items-center justify-center top-0 left-0 bg-[#424a602b] w-full h-full px-4 z-100'>
         <div
-          className='relative flex flex-col h-[80vh] max-h-175 rounded-lg bg-white z-40 w-[clamp(340px,52vw,560px)] px-6 py-7 top-0
+          className='relative flex flex-col h-[80vh] max-h-175 rounded-lg bg-white z-40 w-90 md:w-[clamp(340px,52vw,560px)] px-6 py-7 top-0
       '
         >
           <div className='flex justify-between flex-shrink-0 '>

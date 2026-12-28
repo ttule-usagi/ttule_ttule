@@ -102,6 +102,7 @@ export default function Home() {
             src='/images/pen.svg'
             width={507.15}
             height={769.01}
+            loading='eager'
             alt='pen'
             className='absolute hidden sm:block w-100 h-auto rotate-[154.98deg] -top-55 left-1/2 z-1 drop-shadow-lg main-bg-transition
         lg:translate-x-1/4 lg:-top-50 lg:scale-[1.05]'

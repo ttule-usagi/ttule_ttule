@@ -8,7 +8,7 @@ import type { PlanOverview } from '@/types/plan';
 interface PlanItemProps {
   plan: PlanOverview;
   selectedScheduleIds: Set<string>;
-  onSelectSchedule: (scheduleId: string) => void;
+  onSelectSchedule: (scheduleId: string, planId: string) => void;
 }
 
 export default function PlanItem({ plan, selectedScheduleIds, onSelectSchedule }: PlanItemProps) {
@@ -55,7 +55,7 @@ export default function PlanItem({ plan, selectedScheduleIds, onSelectSchedule }
             return (
               <button
                 key={schedule.id}
-                onClick={() => onSelectSchedule(schedule.id)}
+                onClick={() => onSelectSchedule(schedule.id, plan.id)}
                 className={`flex items-center justify-center px-3 py-1.5 rounded-sm border text-typo-description whitespace-nowrap ${
                   isSelected
                     ? 'bg-brand-blue-50 border-brand-blue-200 text-brand-blue-500'

@@ -1,7 +1,7 @@
 'use client';
 
 import { getGoogleLink, getNaverLink } from '@/lib/utils/getExternalLink';
-import type { CorePlaceDetail } from '@/types/corePlace';
+import type { CorePlace, CorePlaceDetail } from '@/types/corePlace';
 
 import GoogleMapEmbed from '../map/GoogleMapEmbed';
 
@@ -25,6 +25,9 @@ export default function CorePlaceDetail({ data, onAddToSchedule, onSave }: CoreP
 
   const savedListNames = savedLists.map((l) => `'${l.title}'`).join(', ');
   const isSaved = savedLists.length > 0;
+
+  const getPlaceDisplayName = (place: Pick<CorePlace, 'koreanName' | 'englishName' | 'originalName'>) =>
+    place.koreanName || place.englishName || place.originalName || '';
 
   return (
     <>
@@ -72,6 +75,7 @@ export default function CorePlaceDetail({ data, onAddToSchedule, onSave }: CoreP
         <GoogleMapEmbed
           mode='place'
           googlePlaceId={place.googlePlaceId}
+          zoom='15'
         />
       </div>
 
@@ -86,7 +90,10 @@ export default function CorePlaceDetail({ data, onAddToSchedule, onSave }: CoreP
         {/* 구글에서 보기 */}
         <ExternalLinkButton
           type='google'
-          link={getGoogleLink(place.googlePlaceId)}
+          link={getGoogleLink({
+            googlePlaceId: place.googlePlaceId,
+            name: getPlaceDisplayName(place),
+          })}
         />
       </div>
 
