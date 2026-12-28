@@ -16,7 +16,7 @@ export default function PlaceListItem({ place }: { place: PlaceListOverview }) {
       <div className='w-full flex flex-col gap-1'>
         <div className='flex items-center h-full text-brand-blue-700'>
           {place.icon && <span className='font-mona12 text-emoji-title mr-2'>{place.icon}</span>}
-          <span className='text-typo-sub-title font-medium flex-1'>{place.title}</span>
+          <span className='text-typo-base-bold font-medium flex-1'>{place.title}</span>
         </div>
 
         <div className='flex gap-2 justify-baseline items-center text-typo-description font-light text-brand-gray-400'>
