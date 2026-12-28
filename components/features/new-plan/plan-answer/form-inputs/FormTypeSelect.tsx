@@ -127,7 +127,7 @@ export default function FormTypeSelect({
             handleOpenChange(true);
             inputRef.current?.focus();
           }}
-          className='grid w-full cursor-text grid-cols-1 rounded-lg bg-white py-2 px-3 text-left text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-indigo-600 sm:text-sm'
+          className='grid w-full cursor-text grid-cols-1 rounded-lg bg-white py-2 px-3 text-left text-typo-base text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 focus-within:outline-2 focus-within:-outline-offset-2 focus-within:outline-indigo-600'
         >
           <input
             ref={inputRef}
@@ -142,17 +142,17 @@ export default function FormTypeSelect({
             onFocus={() => handleOpenChange(true)}
             onKeyDown={handleKeyDown}
             placeholder={isOpen ? (selectedOption?.label ?? placeholder) : placeholder}
-            className='col-start-1 row-start-1 bg-transparent outline-none pr-6 truncate'
+            className='col-start-1 row-start-1 bg-transparent outline-none pr-6 truncate text-typo-base'
           />
           <Icon
-            className='absolute top-2 right-3 text-brand-gray-500 pointer-events-none'
+            className='absolute top-2.5 right-3 text-brand-gray-500 pointer-events-none'
             name='ChevronDown'
             size={20}
           />
         </div>
 
         {isOpen && (
-          <ul className='absolute z-10 mt-1 max-h-64 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg outline outline-1 outline-black/5 sm:text-sm'>
+          <ul className='absolute z-10 mt-1 max-h-64 w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg outline outline-1 outline-black/5'>
             {filteredFlatOptions.length === 0 ? (
               <li className='py-2 pl-3 text-brand-gray-400'>검색 결과가 없습니다</li>
             ) : (
