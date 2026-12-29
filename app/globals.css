@@ -151,6 +151,9 @@
 @custom-variant h-sm (@media (min-height: 701px) and (max-height: 939px));
 @custom-variant h-lg (@media (min-height: 940px));
 
+/* 터치 기기 구별 */
+@custom-variant touch (@media (hover: none) and (pointer: coarse));
+
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;

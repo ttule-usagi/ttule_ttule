@@ -20,17 +20,24 @@ export default function FormTypeCalendar({ id, label, value, onChange, min, max,
         {label}
         {required && <span className='text-orange-500 ml-0.5'>*</span>}
       </label>
-      <input
-        id={id}
-        type='date'
-        value={value}
-        min={min}
-        max={max}
-        onChange={(e) => onChange(e.target.value)}
-        className='w-full max-h-11 rounded-lg border border-brand-gray-200 
+      <div className='relative w-full min-w-0'>
+        <input
+          id={id}
+          type='date'
+          value={value}
+          min={min}
+          max={max}
+          onChange={(e) => onChange(e.target.value)}
+          className={`block w-full min-w-0 max-w-full appearance-none max-h-11 rounded-lg border border-brand-gray-200 
         px-3 py-2 text-typo-base text-brand-gray-700 font-light bg-brand-gray-50 
-        focus:outline-none focus:bg-brand-gray-0 focus:border-brand-blue-400 shadow-xs'
-      />
+        focus:outline-none focus:bg-brand-gray-0 focus:border-brand-blue-400 shadow-xs ${!value ? 'touch:text-transparent' : ''}`}
+        />
+        {!value && (
+          <span className='hidden touch:flex pointer-events-none absolute inset-y-0 left-3 h-11 items-center text-typo-base text-brand-gray-300'>
+            연도-월-일
+          </span>
+        )}
+      </div>
     </div>
   );
 }

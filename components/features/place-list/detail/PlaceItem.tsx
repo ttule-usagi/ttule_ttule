@@ -83,20 +83,21 @@ export default function PlaceItem({
               onClick={() => confirmDeletePlaceList(place.customName, place.id)}
             />
           )}
-          <p className='flex-1 text-typo-sub-title text-brand-gray-600 font-medium'>{place.customName}</p>
+          <p className='flex-1 text-typo-base-bold md:text-typo-sub-title text-brand-gray-600'>{place.customName}</p>
           {!isEdit && (
             <AuthorityWrapper
               role={myRole}
               requiredRole='editor'
             >
-              <div className='flex flex-col items-center justify-center my-0.5 ml-1.5 self-start text-brand-gray-300 hover:text-brand-blue-700 cursor-pointer'>
+              <div className='flex flex-col items-center justify-center md:my-0.5 ml-1.5 self-start text-brand-gray-300 hover:text-brand-blue-700 cursor-pointer'>
                 <Icon
                   name={'Edit'}
-                  size={26}
+                  size={24}
                   onClick={(e) => {
                     e.stopPropagation();
                     handleOpenEdit();
                   }}
+                  className='size-5 md:size-6'
                 />
               </div>
             </AuthorityWrapper>
